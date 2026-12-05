@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="文言短文十篇互動講義（講義第 101–110 篇）：原文注釋、整段語譯、寓意自評、字詞成語整理與綜合測驗。">
+<title>文言短文十篇（101–110）｜互動國文講義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --celadon:#557c71; --celadon-deep:#33534a; --mist:#e6efeb; --mist-2:#f0f5f2; --gold:#bd8f4c;
+  --paper:#f5f1e8; --card:#fffdfa; --ink:#292621; --muted:#6a625a; --line:#ded5c7;
+  --seal:#ad4c3f; --ok:#3f7457; --bad:#a8473e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;overflow-wrap:anywhere}
+button,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+i{font-style:normal}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:200;padding:8px 14px;background:var(--celadon-deep);color:#fff;border-radius:6px}
+.skip-link:focus{left:12px}
+:focus-visible{outline:3px solid #c9a46a;outline-offset:2px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:64px 20px 52px;background:linear-gradient(118deg,#fffdf7 0 56%,#eaf2ee 56% 78%,#d9e7e0 78%);border-bottom:1px solid #b9cbc3}
+.hero::before{content:"";position:absolute;right:-6%;bottom:-90px;width:46%;height:190px;background:linear-gradient(150deg,transparent 0 28%,rgba(51,83,74,.13) 29% 68%,transparent 69%);transform:skewX(-12deg);pointer-events:none}
+.hero-line{position:absolute;left:8%;bottom:0;width:40%;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);pointer-events:none}
+.hero-mark{position:absolute;right:5%;top:-30px;font:900 230px/1 "Noto Serif TC","Songti TC",serif;color:var(--celadon);opacity:.1;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:auto}
+.eyebrow{margin:0 0 10px;color:var(--seal);font-size:12.5px;font-weight:700;letter-spacing:.48em}
+.hero h1{margin:0;color:var(--celadon-deep);font-size:clamp(34px,6vw,54px);font-weight:900;letter-spacing:.1em;line-height:1.35}
+.hero-en{margin:6px 0 8px;color:var(--celadon);font-size:11.5px;letter-spacing:.32em}
+.byline{margin:0 0 16px;color:var(--muted);font-size:13.5px;letter-spacing:.12em}
+.byline span{white-space:nowrap}
+.byline i,.score i,.story-meta i{color:var(--gold);margin:0 .35em}
+.lead{max-width:640px;margin:0 auto;color:#4f4942;font-size:14.5px;line-height:1.95}
+
+/* Controls */
+.controls{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #c8d6cf}
+.controls-row{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;padding:8px 14px 4px;font-size:12.5px;color:var(--muted)}
+.controls label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;user-select:none}
+.controls input{position:absolute;opacity:0;pointer-events:none}
+.switch{position:relative;flex:none;width:38px;height:21px;border-radius:999px;background:#cfc6ba;transition:.2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;transition:.2s}
+.controls input:checked+.switch{background:var(--celadon)}
+.controls input:checked+.switch::after{transform:translateX(17px)}
+.controls input:focus-visible+.switch{outline:3px solid #c9a46a;outline-offset:2px}
+.score b{color:var(--seal)}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 9px;max-width:1100px;margin:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.jump a{flex:none;display:flex;align-items:baseline;gap:5px;padding:6px 10px;border-bottom:2px solid transparent;color:var(--muted);font-size:12.5px;text-decoration:none;white-space:nowrap}
+.jump a b{font:700 11.5px "Noto Sans TC",sans-serif;color:var(--celadon)}
+.jump a:hover{color:var(--ink)}
+.jump a.active{color:var(--celadon-deep);border-bottom-color:var(--gold)}
+
+/* Sections */
+main{max-width:920px;margin:auto;padding:34px 18px 60px}
+.section{margin-bottom:56px;scroll-margin-top:110px}
+.section-head{display:flex;align-items:baseline;gap:12px;padding-bottom:8px;margin-bottom:18px;border-bottom:2px solid var(--celadon)}
+.section-label{color:var(--seal);font-size:13px;white-space:nowrap}
+.section h2{margin:0;font-size:23px;color:var(--ink);line-height:1.5}
+.section-en{margin-left:auto;color:var(--celadon);font-size:11px;letter-spacing:.14em;white-space:nowrap}
+.section-intro{margin:-4px 0 18px;color:var(--muted);font-size:13.5px}
+.sub-head{margin:34px 0 14px;padding-left:12px;border-left:3px solid var(--gold);font-size:18.5px;color:var(--celadon-deep)}
+
+/* 篇章 */
+.story{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:30px;scroll-margin-top:110px;overflow:hidden}
+.story-head{display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--mist-2);border-bottom:1px solid var(--line)}
+.story-no{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--celadon-deep);color:#fff;font:700 16px "Noto Serif TC",serif;letter-spacing:.02em}
+.story-title{flex:1;min-width:0}
+.story-title h3{margin:0;font-size:21px;color:var(--ink);letter-spacing:.06em;line-height:1.45}
+.story-meta{margin:1px 0 0;color:var(--muted);font-size:12px}
+.translation-btn{flex:none;min-height:38px;padding:6px 14px;border:1px solid var(--celadon);border-radius:20px;background:var(--card);color:var(--celadon-deep);font-size:12.5px;cursor:pointer}
+.translation-btn:hover,.translation-btn[aria-expanded="true"]{background:var(--celadon);color:#fff}
+.story-body{padding:22px 24px 6px}
+.original{font:400 1.16rem/2.55 "Noto Serif TC","Songti TC","PMingLiU",serif;color:var(--ink)}
+.original p{margin:0}
+rt{font:600 .46em/1 "Noto Sans TC",sans-serif;color:var(--seal);letter-spacing:0}
+body.hide-zhuyin rt{display:none}
+.annot{color:var(--seal);border-bottom:1px dotted var(--seal);cursor:pointer}
+.annot::after{content:"\2060" attr(data-n);font:700 .56em "Noto Sans TC",sans-serif;vertical-align:super;margin-left:1px}
+.annot.active{background:#f3ded7;border-radius:3px}
+.translation{display:none;margin:16px 0 10px;padding:12px 0 2px 16px;border-left:3px solid var(--celadon)}
+.story.open .translation,body.show-all-trans .translation{display:block}
+.translation-label{color:var(--celadon);font-size:11px;font-weight:700;letter-spacing:.18em;margin-bottom:6px}
+.translation p{margin:0;color:#4f4942;font-size:14px;line-height:2}
+#glossTip{position:fixed;z-index:120;display:none;max-width:min(340px,calc(100vw - 24px));padding:11px 14px;border-radius:9px;background:#24302c;color:#fff;font-size:13px;line-height:1.7;box-shadow:0 12px 30px #0004}
+#glossTip.show{display:block}
+
+/* 寓意自評 */
+.moral-check{margin:14px 24px 0;padding:16px 18px;border:1px dashed #b9cbc3;border-radius:10px;background:#fbfcfa}
+.mc-label{display:block;margin-bottom:8px;color:var(--celadon-deep);font:700 14.5px "Noto Serif TC",serif}
+.moral-check textarea{width:100%;min-height:58px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px;line-height:1.7;resize:vertical}
+.mc-reveal{margin-top:9px;min-height:40px;padding:6px 15px;border:1px solid var(--celadon);border-radius:20px;background:var(--card);color:var(--celadon-deep);font-size:12.5px;cursor:pointer}
+.mc-reveal:hover{background:var(--mist)}
+.mc-answer{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.moral-check.revealed .mc-answer{display:block}
+.mc-ref{margin:0 0 4px;font:600 15px/1.85 "Noto Serif TC",serif;color:var(--celadon-deep)}
+.mc-keys{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.mc-keys b{color:var(--seal);font-weight:700}
+.mc-rate{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.mc-rate button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:20px;background:#fff;cursor:pointer;font-size:12.5px}
+.mc-rate button[aria-pressed="true"][data-rate="got"]{background:#e3f1e8;border-color:var(--ok);color:#2f5b43;font-weight:700}
+.mc-rate button[aria-pressed="true"][data-rate="miss"]{background:#f6ece0;border-color:var(--gold);color:#7a5a2c;font-weight:700}
+
+/* 練習與測驗 */
+.practice{padding:18px 24px 22px}
+.practice-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.practice-head span{color:var(--seal);font-size:12px;font-weight:700;letter-spacing:.2em}
+.reset{min-height:36px;padding:5px 14px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--muted);font-size:12px;cursor:pointer}
+.reset:hover{border-color:var(--celadon);color:var(--celadon-deep)}
+.quiz-card{padding:16px 18px;margin-bottom:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.quiz-q{margin:0 0 10px;font-size:14.5px;font-weight:500;line-height:1.85}
+.qn{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:var(--celadon-deep);color:#fff;font-size:11.5px;font-weight:700;vertical-align:1px}
+.qtag{margin-right:8px;color:var(--celadon);font-size:12px;font-weight:700}
+.quiz-options{display:grid;gap:7px}
+.quiz-options button{display:flex;gap:8px;align-items:flex-start;width:100%;min-height:44px;padding:9px 13px;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;line-height:1.7;cursor:pointer}
+.quiz-options button:hover:not(:disabled){border-color:var(--celadon);background:var(--mist-2)}
+.quiz-options button:disabled{cursor:default}
+.opt-letter{flex:none;color:var(--muted);font-weight:700}
+.quiz-options button.correct{background:#e3f1e8;border-color:var(--ok);color:#2f5b43;font-weight:700}
+.quiz-options button.correct .opt-letter::after{content:" ✓"}
+.quiz-options button.wrong{background:#f7e3df;border-color:var(--bad);color:#7f3a34}
+.quiz-options button.wrong .opt-letter::after{content:" ✗"}
+.quiz-explain{display:none;margin-top:10px;padding:10px 13px;border-left:3px solid var(--celadon);background:var(--mist-2);font-size:13px;line-height:1.85;color:#3f3a35}
+.quiz-explain.show{display:block}
+.verdict{margin-right:8px}
+.verdict.is-right{color:var(--ok)}
+.verdict.is-wrong{color:var(--bad)}
+
+/* 字詞表 */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.word-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.word-table th{padding:11px 14px;text-align:left;background:var(--mist);color:var(--celadon-deep);font:700 14px "Noto Serif TC",serif;border-bottom:2px solid var(--celadon);white-space:nowrap}
+.word-table td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.word-table tr:last-child td{border-bottom:0}
+.word-table tbody tr:nth-child(even){background:#fbf9f5}
+.word-table .word{font:700 17px "Noto Serif TC",serif;color:var(--seal);white-space:nowrap}
+.wtag{font-size:12px;font-weight:700;white-space:nowrap}
+.tg-teal{color:#2f6b6f}.tg-gold{color:#8a6327}.tg-olive{color:#5d6b2f}.tg-rose{color:#9b4a52}
+
+/* 成語 */
+.idiom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.idiom{padding:15px 17px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px}
+.idiom b{display:block;font:700 17px "Noto Serif TC",serif;color:var(--ink)}
+.idiom p{margin:3px 0 4px;font-size:13.5px;color:#4f4942}
+.idiom small{color:var(--celadon);font-size:11.5px}
+.scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scene{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.scene-no{color:var(--seal);font-size:11.5px;font-weight:700;letter-spacing:.12em}
+.scene>p{margin:5px 0 11px;font-size:14px;line-height:1.85}
+.scene-opts{display:flex;flex-wrap:wrap;gap:8px}
+.scene-opts button{min-height:42px;padding:7px 14px;border:1px solid #b9cbc3;border-radius:20px;background:var(--paper);font-size:13.5px;cursor:pointer}
+.scene-opts button:hover:not(:disabled){background:var(--mist)}
+.scene-opts button:disabled{cursor:default}
+.scene-opts button.correct{background:#e3f1e8;border-color:var(--ok);color:#2f5b43;font-weight:700}
+.scene-opts button.correct::after{content:" ✓"}
+.scene-opts button.wrong{background:#f7e3df;border-color:var(--bad);color:#7f3a34}
+.scene-opts button.wrong::after{content:" ✗"}
+.scene-fb{margin:10px 0 0;font-size:12.5px;line-height:1.8;color:#3f3a35}
+.scene-fb:empty{display:none}
+.scene-fb b{margin-right:6px}
+.scene-foot{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:12px;font-size:13px;color:var(--muted)}
+
+.final-summary{text-align:center;margin-top:14px}
+#finalMsg{margin:0;min-height:26px;color:var(--celadon-deep);font:700 16px "Noto Serif TC",serif}
+#moralTally{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.reset-final{display:block;margin:12px auto 0}
+
+footer{max-width:920px;margin:auto;padding:22px 20px 60px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11.5px;line-height:1.9}
+footer p{margin:0}
+.noscript{text-align:center;color:var(--seal)}
+
+@media(max-width:720px){
+  .hero{padding:48px 18px 42px;background:linear-gradient(160deg,#fffdf7 0 60%,#eaf2ee 60% 82%,#d9e7e0 82%)}
+  .hero-mark{font-size:150px;top:-22px;right:-6px}
+  .lead{font-size:13.5px}
+  .controls-row{gap:10px;justify-content:space-between;flex-wrap:nowrap;padding:5px 12px 0;font-size:12px}
+  .controls label{gap:6px;font-size:12px;white-space:nowrap}
+  .hide-sm{display:none}
+  .score{white-space:nowrap}
+  .jump{padding:2px 10px 6px}
+  .section,.story{scroll-margin-top:96px}
+  .byline{line-height:1.9}
+  .byline i{display:none}
+  .byline span{display:block}
+  main{padding:26px 14px 40px}
+  .section-en{display:none}
+  .section h2{font-size:21px}
+  .story-head{flex-wrap:wrap;padding:13px 15px;gap:10px 12px}
+  .story-no{width:42px;height:42px;font-size:14px}
+  .story-title{flex:1 1 calc(100% - 60px)}
+  .translation-btn{margin-left:54px}
+  .story-body{padding:18px 16px 4px}
+  .original{font-size:1.07rem;line-height:2.45}
+  .moral-check{margin:12px 14px 0;padding:14px}
+  .practice{padding:16px 14px 18px}
+  .quiz-card{padding:14px 13px}
+  .scene-grid{grid-template-columns:1fr}
+  .word-table thead{display:none}
+  .word-table,.word-table tbody,.word-table tr,.word-table td{display:block;width:100%}
+  .word-table tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  .word-table td{padding:2px 0;border:0}
+  .word-table td[data-label="字詞"]{font-size:19px}
+  .word-table td:not(.word)::before{content:attr(data-label)"｜";color:var(--muted);font-size:11.5px}
+  .table-wrap{overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.controls,.skip-link,.mc-reveal,.mc-rate,.reset,#glossTip{display:none!important}.translation{display:block!important}.story{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至講義</a>
+<header class="hero">
+  <div class="hero-mark" aria-hidden="true">言</div>
+  <div class="hero-line" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">互動國文講義</p>
+    <h1>文言短文十篇</h1>
+    <p class="hero-en">TEN SHORT CLASSICAL TALES</p>
+    <p class="byline"><span>講義第 101–110 篇</span><i>・</i><span>從〈曾子殺彘〉到〈朝三暮四〉</span></p>
+    <p class="lead">十則短文，每篇不到兩百字：有借物說理的寓言，也有從言行看品格的人物故事。讀每一篇時抓三件事——誰做了什麼、結果如何、作者想說什麼道理；讀完先用一句話說出寓意，再做兩題練習。</p>
+  </div>
+</header>
+<div class="controls">
+  <div class="controls-row">
+    <label><input id="toggleZhuyin" type="checkbox" checked><span class="switch"></span><span><span class="hide-sm">顯示</span>注音</span></label>
+    <label><input id="toggleTrans" type="checkbox"><span class="switch"></span><span>全文<span class="hide-sm">顯示</span>語譯</span></label>
+    <span class="score">已答 <b id="answered">0</b> / 30<i>・</i>答對 <b id="score">0</b></span>
+  </div>
+  <nav class="jump" aria-label="篇章跳轉"><a href="#t101" data-target="t101"><b>101</b>曾子殺彘</a><a href="#t102" data-target="t102"><b>102</b>爭高下</a><a href="#t103" data-target="t103"><b>103</b>遠公講學</a><a href="#t104" data-target="t104"><b>104</b>苛政猛於虎</a><a href="#t105" data-target="t105"><b>105</b>畫蛇添足</a><a href="#t106" data-target="t106"><b>106</b>高山流水</a><a href="#t107" data-target="t107"><b>107</b>楊震不受賄</a><a href="#t108" data-target="t108"><b>108</b>預浩造塔</a><a href="#t109" data-target="t109"><b>109</b>桃李不言</a><a href="#t110" data-target="t110"><b>110</b>朝三暮四</a><a href="#words" data-target="words"><b>字詞</b>整理</a><a href="#idioms" data-target="idioms"><b>成語</b>情境</a><a href="#final" data-target="final"><b>綜合</b>測驗</a></nav>
+</div>
+<main id="main">
+  <section class="section" id="texts">
+    <div class="section-head"><span class="section-label">一</span><h2>逐篇讀懂</h2><span class="section-en">READ · RETELL · PRACTICE</span></div>
+    
+<article class="story" id="t101" data-no="101">
+  <header class="story-head">
+    <span class="story-no">101</span>
+    <div class="story-title"><h3>曾子殺彘</h3><p class="story-meta">《韓非子》<i>・</i>人物故事<i>・</i>誠信教育</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p><span class="annot" tabindex="0" role="button" data-n="1" data-note="曾子：曾參，孔子的學生。">曾子</span>之妻之<span class="annot" tabindex="0" role="button" data-n="2" data-note="市：市集、市場。">市</span>，其子隨之而泣。其母曰：「<span class="annot" tabindex="0" role="button" data-n="3" data-note="女：你，通「汝」。音ㄖㄨˇ。"><ruby>女<rt>ㄖㄨˇ</rt></ruby></span><span class="annot" tabindex="0" role="button" data-n="4" data-note="還：回去。">還</span>，<span class="annot" tabindex="0" role="button" data-n="5" data-note="顧：回頭。反，通「返」。顧反，回來的時候。">顧反</span>，為女殺<span class="annot" tabindex="0" role="button" data-n="6" data-note="彘：豬。音ㄓˋ。"><ruby>彘<rt>ㄓˋ</rt></ruby></span>。」妻<span class="annot" tabindex="0" role="button" data-n="7" data-note="適：往、至。">適</span>市來，曾子欲捕彘殺之。妻止之曰：「<span class="annot" tabindex="0" role="button" data-n="8" data-note="特：只不過。">特</span>與<span class="annot" tabindex="0" role="button" data-n="9" data-note="嬰兒：此指小孩。">嬰兒</span>戲耳！」曾子曰：「嬰兒非與<span class="annot" tabindex="0" role="button" data-n="10" data-note="戲：開玩笑。">戲</span>也。嬰兒非有<span class="annot" tabindex="0" role="button" data-n="11" data-note="知：智慧。">知</span>也，待父母而學也，聽父母之<span class="annot" tabindex="0" role="button" data-n="12" data-note="教：教導、教育。">教</span>。今子欺之，是教子欺也。母欺子，子而不信其母，非所以成教也。」遂<span class="annot" tabindex="0" role="button" data-n="13" data-note="烹：煮。">烹</span>彘也。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>曾子的妻子要到市場去，她的兒子跟在後面哭鬧。母親對他說：「你先回家，等我回來，就殺豬給你吃。」妻子從市場回來，曾子就要抓豬來殺。妻子阻止他說：「我只不過是跟小孩開玩笑罷了！」曾子說：「小孩是不能跟他開玩笑的。小孩還沒有分辨事理的智慧，要靠父母來學習，聽從父母的教導。現在你欺騙他，就是在教孩子欺騙。母親欺騙孩子，孩子就不再相信母親，這不是用來成就教育的方法。」於是曾子把豬殺了煮來吃。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc101">一句話說寓意</label>
+    <textarea id="mc101" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">父母教孩子要說到做到；言教不如身教，失信就教不成。</p>
+      <p class="mc-keys">關鍵詞：<b>誠信</b>、<b>以身作則</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t101">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t101">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t101q1" data-ans="3"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">嬰兒非有「知」也：知道</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">妻「適」市來：舒適</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">遂「烹」彘也：烤</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">「特」與嬰兒戲耳：只不過</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「特」是「只不過」，妻子說自己只是跟孩子開玩笑。「適」是往、到；「知」是智慧；「烹」是煮。</span></div></div><div class="quiz-card" data-qid="t101q2" data-ans="2"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>根據本文，下列敘述何者正確？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">曾子認為小孩年紀小，騙他也沒有關係</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">妻子回家後主動殺豬，曾子在一旁阻止</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">曾子的妻子答應兒子，回家後殺豬給他吃</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">兒子吵著要吃豬肉，母親才帶他去市場</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>母親說「女還，顧反，為女殺彘」，是答應回來後殺豬。兒子是哭著要跟去市場；要殺豬的是曾子，阻止的是妻子；曾子主張「嬰兒非與戲也」，不能騙孩子。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t102" data-no="102">
+  <header class="story-head">
+    <span class="story-no">102</span>
+    <div class="story-title"><h3>爭高下</h3><p class="story-meta">《唐語林》<i>・</i>寓言<i>・</i>各有所長</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p>口與鼻爭<span class="annot" tabindex="0" role="button" data-n="1" data-note="高下：上下、勝負。">高下</span>。口曰：「我談古今<span class="annot" tabindex="0" role="button" data-n="2" data-note="是非：事理的對與錯。">是非</span>，<span class="annot" tabindex="0" role="button" data-n="3" data-note="爾：你。">爾</span>何能居我上？」鼻曰：「飲食非我不能<span class="annot" tabindex="0" role="button" data-n="4" data-note="辨：分別、判別。">辨</span>。」眼謂鼻曰：「我近<span class="annot" tabindex="0" role="button" data-n="5" data-note="鑒：審察。音ㄐㄧㄢˋ。"><ruby>鑒<rt>ㄐㄧㄢˋ</rt></ruby></span><span class="annot" tabindex="0" role="button" data-n="6" data-note="毫端：毛的末端，比喻極微小的部分。">毫端</span>，遠察天際，惟我當先。」又謂眉曰：「爾有何功居我上？」眉曰：「我雖無用，亦如世有賓客，何<span class="annot" tabindex="0" role="button" data-n="7" data-note="益：用處。">益</span>主人？無即不成<span class="annot" tabindex="0" role="button" data-n="8" data-note="禮儀：禮節的規範與儀式。">禮儀</span>。若無眉，成何<span class="annot" tabindex="0" role="button" data-n="9" data-note="面目：樣子、相貌。">面目</span>？」</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>嘴巴和鼻子爭論誰該排在上面。嘴巴說：「我能談論古今的是非對錯，你憑什麼排在我上面？」鼻子說：「各種飲食，沒有我就分辨不出氣味。」眼睛對鼻子說：「我近能看清毛尖般細微的東西，遠能望到天邊，只有我應該排在最前面。」眼睛又對眉毛說：「你有什麼功勞，可以排在我上面？」眉毛說：「我雖然沒有什麼用處，但就像世上的賓客，對主人有什麼實際好處呢？可是沒有賓客，就不成禮儀。如果沒有眉毛，人的臉會成什麼樣子呢？」</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc102">一句話說寓意</label>
+    <textarea id="mc102" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">各部分各有價值，不能只拿看得見的功用來論高下。</p>
+      <p class="mc-keys">關鍵詞：<b>各有所長</b>、<b>不以功用論高下</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t102">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t102">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t102q1" data-ans="0"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">我近「鑒」毫端：審察</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">飲食非我不能「辨」：辯論</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">成何「面目」：本性</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">何「益」主人：更加</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「鑒」是審察、看清楚。「辨」是分別、判別（辨別氣味），不是辯論；「益」是用處（不是日益的「更加」）；「面目」是樣子、相貌。</span></div></div><div class="quiz-card" data-qid="t102q2" data-ans="2"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>根據本文，下列敘述何者正確？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">眉毛認為自己能替眼睛遮汗，所以最有用</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">眼睛認為眉毛很有用，所以讓眉毛排在上面</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">口認為自己能談論古今是非，應排在鼻子上面</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">鼻子認為自己能看清細微的東西，應排第一</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>口說「我談古今是非，爾何能居我上」。能「近鑒毫端」的是眼睛，不是鼻子；眼睛是質問眉毛「爾有何功居我上」；眉毛自認「我雖無用」，文中也沒有提到遮汗。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t103" data-no="103">
+  <header class="story-head">
+    <span class="story-no">103</span>
+    <div class="story-title"><h3>遠公講學</h3><p class="story-meta">《世說新語》<i>・</i>人物故事<i>・</i>勤學不倦</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p><span class="annot" tabindex="0" role="button" data-n="1" data-note="遠公：東晉高僧釋慧遠，居住廬山東林寺，帶領弟子修道、講學。">遠公</span>在廬山中，雖老，講論不<span class="annot" tabindex="0" role="button" data-n="2" data-note="輟：停止。音ㄔㄨㄛˋ。"><ruby>輟<rt>ㄔㄨㄛˋ</rt></ruby></span>。弟子中<span class="annot" tabindex="0" role="button" data-n="3" data-note="或：有的人。">或</span>有<span class="annot" tabindex="0" role="button" data-n="4" data-note="惰：懈怠、懶散。">惰</span>者，遠公曰：「<span class="annot" tabindex="0" role="button" data-n="5" data-note="桑榆之光：日落時餘暉斜照在桑樹、榆樹的樹梢，比喻人的晚年。">桑榆之光</span>，理無遠照，但願<span class="annot" tabindex="0" role="button" data-n="6" data-note="朝陽：早晨的太陽。">朝陽</span>之<span class="annot" tabindex="0" role="button" data-n="7" data-note="暉：日光。"><ruby>暉<rt>ㄏㄨㄟ</rt></ruby></span>，<span class="annot" tabindex="0" role="button" data-n="8" data-note="與：跟隨。">與</span>時並明耳。」執經登坐，<span class="annot" tabindex="0" role="button" data-n="9" data-note="諷：誦讀。音ㄈㄥˋ。"><ruby>諷<rt>ㄈㄥˋ</rt></ruby></span>誦朗暢，詞色甚<span class="annot" tabindex="0" role="button" data-n="10" data-note="苦：懇切。">苦</span>。<span class="annot" tabindex="0" role="button" data-n="11" data-note="高足：對他人弟子、徒弟的美稱，或指學業優秀的學生。">高足</span>之徒，皆<span class="annot" tabindex="0" role="button" data-n="12" data-note="肅然：莊嚴恭敬的樣子。">肅然</span>增敬。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>慧遠法師住在廬山時，雖然年紀已老，仍不停地講經論道。弟子中有人懶散懈怠，慧遠便說：「我像夕陽照在桑樹、榆樹梢上的餘光，按理說已經照不遠了；只希望你們像早晨的陽光，隨著時間越來越明亮。」說完，他手拿經書登上講座，誦讀經文的聲音響亮流暢，言辭和神色都十分懇切。那些優秀的弟子，都因此更加莊重恭敬。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc103">一句話說寓意</label>
+    <textarea id="mc103" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">年老仍講學不停，用行動勉勵年輕人把握時光、努力向學。</p>
+      <p class="mc-keys">關鍵詞：<b>把握時光</b>、<b>以身作則</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t103">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t103">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t103q1" data-ans="0"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">講論不「輟」：停止</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">「高足」之徒：年紀較大的弟子</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">「理」無遠照：整理</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">弟子中「或」有惰者：或者</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「輟」是停止，「不輟」就是不停。「或」是「有的人」；「理」是按理、照道理；「高足」是對他人弟子的美稱，或指學業優秀的學生，和年紀無關。</span></div></div><div class="quiz-card" data-qid="t103q2" data-ans="3"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>遠公說完話後「執經登坐」，接下來的情形何者正確？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">知道弟子懶惰，便停止講經以示懲罰</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">講得太過嚴厲，優秀的弟子都很害怕</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">年老體衰，只好請弟子代為講經誦讀</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">誦讀聲音響亮流暢，言辭神情都很懇切</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「諷誦朗暢，詞色甚苦」：誦讀響亮流暢，言辭神色十分懇切（苦＝懇切）。是遠公親自登坐誦讀，沒有請人代講或停講；「肅然增敬」是更加恭敬，不是害怕。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t104" data-no="104">
+  <header class="story-head">
+    <span class="story-no">104</span>
+    <div class="story-title"><h3>苛政猛於虎</h3><p class="story-meta">《禮記》<i>・</i>人物故事<i>・</i>為政愛民</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p>孔子過泰山<span class="annot" tabindex="0" role="button" data-n="1" data-note="側：旁。">側</span>，有婦人哭於墓者而哀。<span class="annot" tabindex="0" role="button" data-n="2" data-note="夫子：先生、老師，這裡指孔子。">夫子</span><span class="annot" tabindex="0" role="button" data-n="3" data-note="式：車前的橫木，這裡作動詞用，指扶在橫木上。">式</span>而聽之，使<span class="annot" tabindex="0" role="button" data-n="4" data-note="子路：孔子的學生，長於政治。">子路</span>問之曰：「子之哭也，<span class="annot" tabindex="0" role="button" data-n="5" data-note="壹：實在、的確。"><ruby>壹<rt>ㄧ</rt></ruby></span>似<span class="annot" tabindex="0" role="button" data-n="6" data-note="重：重疊。音ㄔㄨㄥˊ。"><ruby>重<rt>ㄔㄨㄥˊ</rt></ruby></span>有憂者。」而曰：「然！昔者吾<span class="annot" tabindex="0" role="button" data-n="7" data-note="舅：公公，丈夫的父親。">舅</span>死於虎，吾夫又死焉，今吾子又死焉。」夫子曰：「何為不<span class="annot" tabindex="0" role="button" data-n="8" data-note="去：離開。">去</span>也？」曰：「無<span class="annot" tabindex="0" role="button" data-n="9" data-note="苛政：專制暴虐的政令。">苛政</span>。」夫子曰：「<span class="annot" tabindex="0" role="button" data-n="10" data-note="小子：年輕人，長者對晚輩的稱呼。">小子</span><span class="annot" tabindex="0" role="button" data-n="11" data-note="識：記住。音ㄓˋ。"><ruby>識<rt>ㄓˋ</rt></ruby></span>之，苛政猛於虎也。」</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>孔子經過泰山旁邊，看見一個婦人在墳墓前哭得很悲傷。孔子扶著車前的橫木專心聽，派子路去問她說：「聽你的哭聲，實在像是接連遭遇了好幾件傷心事。」婦人便說：「是的！從前我的公公被老虎咬死，我的丈夫也被老虎咬死，現在我的兒子又被老虎咬死了。」孔子問：「那為什麼不離開這裡呢？」婦人說：「因為這裡沒有苛刻暴虐的政令。」孔子說：「年輕人要記住：苛刻暴虐的政令比老虎還要兇猛可怕啊！」</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc104">一句話說寓意</label>
+    <textarea id="mc104" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">苛刻暴虐的政令比猛虎更可怕；為政者應體恤百姓。</p>
+      <p class="mc-keys">關鍵詞：<b>苛政</b>、<b>愛民</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t104">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t104">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t104q1" data-ans="1"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">何為不「去」也：前往</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">夫子「式」而聽之：扶車前橫木</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">吾「舅」死於虎：母親的兄弟</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">小子「識」之：認識</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「式」原指車前的橫木，這裡當動詞，指扶在橫木上。「舅」指公公（丈夫的父親）；「去」是離開；「識」讀ㄓˋ，是記住。</span></div></div><div class="quiz-card" data-qid="t104q2" data-ans="2"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>婦人一家三代都死在老虎口下，卻仍不肯離開，原因是什麼？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">家人都葬在這裡，捨不得離開</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">孔子勸她留下來繼續生活</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">當地沒有苛刻暴虐的政令</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">當地的老虎已經被獵人除掉</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>孔子問「何為不去也」，婦人答「無苛政」。文中沒有提到捨不得家人墳墓或老虎被除掉，孔子也沒有勸她留下。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t105" data-no="105">
+  <header class="story-head">
+    <span class="story-no">105</span>
+    <div class="story-title"><h3>畫蛇添足</h3><p class="story-meta">《戰國策》<i>・</i>寓言<i>・</i>適可而止</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p>楚有<span class="annot" tabindex="0" role="button" data-n="1" data-note="祠者：負責祭祀的人。祠，音ㄘˊ。"><ruby>祠<rt>ㄘˊ</rt></ruby>者</span>，賜其<span class="annot" tabindex="0" role="button" data-n="2" data-note="舍人：門客，幫忙辦事的手下。">舍人</span><span class="annot" tabindex="0" role="button" data-n="3" data-note="卮酒：一壺酒。卮，音ㄓ。"><ruby>卮<rt>ㄓ</rt></ruby>酒</span>。舍人相謂曰：「數人飲之不足，一人飲之有餘。請畫地為蛇，先成者飲酒。」一人蛇先成，<span class="annot" tabindex="0" role="button" data-n="4" data-note="引：拿取。">引</span>酒<span class="annot" tabindex="0" role="button" data-n="5" data-note="且：將。">且</span>飲之，<span class="annot" tabindex="0" role="button" data-n="6" data-note="乃：卻。">乃</span>左手持<span class="annot" tabindex="0" role="button" data-n="7" data-note="卮：古代盛酒的器具。">卮</span>，右手畫蛇，曰：「吾能為之足。」未成，一人之蛇成，<span class="annot" tabindex="0" role="button" data-n="8" data-note="奪：強取。">奪</span>其卮曰：「蛇<span class="annot" tabindex="0" role="button" data-n="9" data-note="固：本來。">固</span>無足，子<span class="annot" tabindex="0" role="button" data-n="10" data-note="安能：怎麼能。">安能</span>為之足？」遂飲其酒。為蛇足者，終<span class="annot" tabindex="0" role="button" data-n="11" data-note="亡：失去。">亡</span>其酒。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>楚國有個負責祭祀的人，把一壺酒賞給他的門客。門客們互相商量說：「這壺酒幾個人喝不夠，一個人喝還有剩。我們各自在地上畫蛇，先畫好的人喝酒。」有一個人先把蛇畫好了，拿起酒壺正要喝，卻左手拿著酒壺，右手繼續畫，說：「我還能替蛇畫上腳。」腳還沒畫完，另一個人的蛇畫好了，搶過他的酒壺說：「蛇本來就沒有腳，你怎麼能替牠畫上腳呢？」於是喝了那壺酒。替蛇畫腳的人，最後失去了那壺酒。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc105">一句話說寓意</label>
+    <textarea id="mc105" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">做事要適可而止；多此一舉、得意忘形，反而失敗。</p>
+      <p class="mc-keys">關鍵詞：<b>多此一舉</b>、<b>得意忘形</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t105">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t105">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t105q1" data-ans="2"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">賜其「舍人」卮酒：鄰居</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">楚有「祠」者：祠堂</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">「引」酒且飲之：拿取</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">終「亡」其酒：死亡</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「引」是拿取。「祠者」是負責祭祀的人，「祠」在這裡是祭祀；「舍人」是門客、幫忙辦事的手下；「亡」是失去。</span></div></div><div class="quiz-card" data-qid="t105q2" data-ans="0"><p class="quiz-q"><span class="qn">2</span><span class="qtag">文意</span>「蛇固無足，子安能為之足？」這句話的意思是？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">蛇本來就沒有腳，你怎麼能替牠畫上腳呢？</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">蛇本來就沒有腳，你要怎麼讓牠站穩呢？</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">蛇本來就沒有腳，你憑什麼先拿走酒呢？</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">蛇本來就沒有腳，你怎能安心替牠畫腳呢？</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「固」是本來，「安」是怎麼（不是安心），「為之足」是替牠畫上腳。後畫好的人用反問，說明蛇本來沒有腳，畫了腳就不是蛇了；句中沒有站穩或拿走酒的意思。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t106" data-no="106">
+  <header class="story-head">
+    <span class="story-no">106</span>
+    <div class="story-title"><h3>高山流水</h3><p class="story-meta">《呂氏春秋》<i>・</i>人物故事<i>・</i>知音難遇</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p><span class="annot" tabindex="0" role="button" data-n="1" data-note="伯牙：春秋時代琴藝精湛的音樂家。">伯牙</span><span class="annot" tabindex="0" role="button" data-n="2" data-note="鼓：彈奏。">鼓</span>琴，<span class="annot" tabindex="0" role="button" data-n="3" data-note="鍾子期：春秋時代能欣賞音樂的人。">鍾子期</span>聽之。<span class="annot" tabindex="0" role="button" data-n="4" data-note="方：正當。">方</span>鼓琴而<span class="annot" tabindex="0" role="button" data-n="5" data-note="志：意向，心中所想。">志</span>在<span class="annot" tabindex="0" role="button" data-n="6" data-note="太山：即泰山。">太山</span>，鍾子期曰：「<span class="annot" tabindex="0" role="button" data-n="7" data-note="善哉：太好了。">善哉</span>乎鼓琴！<span class="annot" tabindex="0" role="button" data-n="8" data-note="巍巍：崇高雄偉的樣子。"><ruby>巍<rt>ㄨㄟˊ</rt></ruby><ruby>巍<rt>ㄨㄟˊ</rt></ruby></span>乎若太山。」<span class="annot" tabindex="0" role="button" data-n="9" data-note="少選：一會兒。少，音ㄕㄠˇ。"><ruby>少<rt>ㄕㄠˇ</rt></ruby>選</span>之間，而志在流水，鍾子期又曰：「善哉乎鼓琴！<span class="annot" tabindex="0" role="button" data-n="10" data-note="湯湯：水流盛大的樣子。音ㄕㄤ ㄕㄤ。"><ruby>湯<rt>ㄕㄤ</rt></ruby><ruby>湯<rt>ㄕㄤ</rt></ruby></span>乎若流水。」鍾子期死，伯牙<span class="annot" tabindex="0" role="button" data-n="11" data-note="破：毀壞，使碎裂。">破</span>琴<span class="annot" tabindex="0" role="button" data-n="12" data-note="絕：斷。">絕</span>弦，終身不復鼓琴，以為世<span class="annot" tabindex="0" role="button" data-n="13" data-note="無足：不值得。">無足</span>復為鼓琴者。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>伯牙彈琴，鍾子期在一旁聆聽。伯牙彈琴時心裡正想著泰山，鍾子期便說：「彈得真好啊！琴聲高大雄偉，就像泰山一樣。」過了一會兒，伯牙心裡想著流水，鍾子期又說：「彈得真好啊！琴聲浩浩蕩蕩，就像奔流的江河。」鍾子期死後，伯牙摔破琴、扯斷弦，一輩子不再彈琴，認為世上再也沒有值得他再為之彈琴的人了。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc106">一句話說寓意</label>
+    <textarea id="mc106" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">真正的了解是心意相通；知音難得，失去後無可取代。</p>
+      <p class="mc-keys">關鍵詞：<b>知音</b>、<b>心意相通</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t106">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t106">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t106q1" data-ans="2"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者錯誤？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">「善哉」乎鼓琴：太好了</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">伯牙「鼓」琴：彈奏</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">「方」鼓琴：方向</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">伯牙破琴「絕」弦：斷</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「方」在這裡是「正當」：伯牙正在彈琴、心裡想著泰山，解釋成「方向」錯誤。「鼓」是彈奏、「善哉」是太好了、「絕」是斷，都正確。</span></div></div><div class="quiz-card" data-qid="t106q2" data-ans="0"><p class="quiz-q"><span class="qn">2</span><span class="qtag">字音</span>下列「 」中的字，何者讀音正確？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">「湯」湯乎若流水：ㄕㄤ</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">「少」選之間：ㄕㄠˋ</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">破琴絕「弦」：ㄒㄩㄢˊ</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">「巍」巍乎若太山：ㄨㄟ</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「湯湯」形容水流盛大，讀ㄕㄤ ㄕㄤ。「少選」的「少」讀ㄕㄠˇ；「巍」讀ㄨㄟˊ；「弦」讀ㄒㄧㄢˊ。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t107" data-no="107">
+  <header class="story-head">
+    <span class="story-no">107</span>
+    <div class="story-title"><h3>楊震不受賄</h3><p class="story-meta">《後漢書》<i>・</i>人物故事<i>・</i>清廉慎獨</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p><span class="annot" tabindex="0" role="button" data-n="1" data-note="楊震：東漢時高官，博學而廉潔，有「關西孔子」的美譽。">楊震</span>道經<span class="annot" tabindex="0" role="button" data-n="2" data-note="昌邑：漢代縣名。">昌邑</span>，<span class="annot" tabindex="0" role="button" data-n="3" data-note="故：從前、過去。">故</span>所<span class="annot" tabindex="0" role="button" data-n="4" data-note="舉：推舉。">舉</span>荊州<span class="annot" tabindex="0" role="button" data-n="5" data-note="茂才：即秀才，東漢時為避光武帝劉秀名諱而改稱茂才。">茂才</span>王密為昌邑令，<span class="annot" tabindex="0" role="button" data-n="6" data-note="謁：拜見。音ㄧㄝˋ。"><ruby>謁<rt>ㄧㄝˋ</rt></ruby></span>見，至夜<span class="annot" tabindex="0" role="button" data-n="7" data-note="懷：藏在懷中。">懷</span>金十斤以<span class="annot" tabindex="0" role="button" data-n="8" data-note="遺：贈送。音ㄨㄟˋ。"><ruby>遺<rt>ㄨㄟˋ</rt></ruby></span>震。震曰：「<span class="annot" tabindex="0" role="button" data-n="9" data-note="故人：老朋友，楊震自稱。">故人</span>知君，君不知故人，何也？」密曰：「暮夜無知者。」震曰：「天知，神知，我知，子知。何謂無知？」密<span class="annot" tabindex="0" role="button" data-n="10" data-note="愧：羞慚。">愧</span>而出。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>楊震路過昌邑，他從前推舉的荊州秀才王密正擔任昌邑縣令。王密前來拜見，到了夜裡，懷中藏著十斤黃金要送給楊震。楊震說：「我這個老朋友了解你，你卻不了解我這個老朋友，這是為什麼呢？」王密說：「夜深了，沒有人會知道。」楊震說：「天知道，神知道，我知道，你知道，怎麼能說沒有人知道呢？」王密感到羞愧，就離開了。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc107">一句話說寓意</label>
+    <textarea id="mc107" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">即使沒人看見，也要守住原則；清廉來自自律。</p>
+      <p class="mc-keys">關鍵詞：<b>慎獨</b>、<b>清廉</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t107">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t107">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t107q1" data-ans="0"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">「故」所舉荊州茂才：從前</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">「謁」見：告知</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">密「愧」而出：憤怒</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">至夜「懷」金十斤：懷念</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「故」是從前、過去：從前推舉的荊州秀才。「謁」是拜見；「懷」是藏在懷中；「愧」是羞慚，不是被拒絕後生氣。</span></div></div><div class="quiz-card" data-qid="t107q2" data-ans="1"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>王密之所以「愧而出」，是因為下列何者？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">楊震收下黃金之後又責罵他</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">楊震點破「暮夜無知者」的說法</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">楊震說要上報朝廷告發他</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">楊震嫌他送的黃金只有十斤</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>王密說「暮夜無知者」，楊震答「天知，神知，我知，子知。何謂無知？」，點破了他的藉口，王密因此羞愧離開。楊震沒有收下黃金，也沒有嫌少或說要告發。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t108" data-no="108">
+  <header class="story-head">
+    <span class="story-no">108</span>
+    <div class="story-title"><h3>預浩造塔</h3><p class="story-meta">《歸田錄》<i>・</i>人物故事<i>・</i>用心精細</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p><span class="annot" tabindex="0" role="button" data-n="1" data-note="開寶寺塔：八角十三層、木質結構的寶塔。">開寶寺塔</span>在<span class="annot" tabindex="0" role="button" data-n="2" data-note="京師：北宋都城汴梁，又稱「汴京」。">京師</span><span class="annot" tabindex="0" role="button" data-n="3" data-note="諸：眾、所有。">諸</span>塔中最高，而<span class="annot" tabindex="0" role="button" data-n="4" data-note="制度：規劃、設計。">制度</span>甚精，<span class="annot" tabindex="0" role="button" data-n="5" data-note="都料匠：掌管設計及施工的土木工程總負責人，類似現代的建築師。">都料匠</span><span class="annot" tabindex="0" role="button" data-n="6" data-note="預浩：五代末至北宋時杭州著名的都料匠，擅長建造寶塔和樓閣；一般史料多寫作「喻皓」。">預浩</span>所造也。塔<span class="annot" tabindex="0" role="button" data-n="7" data-note="初：剛。">初</span>成，望之不正而勢<span class="annot" tabindex="0" role="button" data-n="8" data-note="傾：斜。">傾</span>西北，人<span class="annot" tabindex="0" role="button" data-n="9" data-note="怪：感到奇怪。">怪</span>而問之，浩曰：「京師地平無山，而多西北風，吹之不百年，當正也。」其用心之精，<span class="annot" tabindex="0" role="button" data-n="10" data-note="蓋：大概。">蓋</span><span class="annot" tabindex="0" role="button" data-n="11" data-note="如此：這樣。">如此</span>！<span class="annot" tabindex="0" role="button" data-n="12" data-note="國朝：指本朝，即宋朝。">國朝</span>以來木工，一人而已。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>開寶寺塔在京城所有的塔中最高，而且設計規劃非常精良，是都料匠預浩建造的。塔剛建成時，遠遠望去並不正，塔身向西北傾斜，人們覺得奇怪而去問他。預浩說：「京城地勢平坦沒有山，又常吹西北風，風這樣吹著，不到一百年，塔身就會被吹正了。」他用心的精細，大概就像這樣！本朝開國以來的木工，這樣傑出的只有他一個人而已。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc108">一句話說寓意</label>
+    <textarea id="mc108" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">真正的專業是用心精細、看得長遠，能預先考量環境的影響。</p>
+      <p class="mc-keys">關鍵詞：<b>用心精細</b>、<b>深謀遠慮</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t108">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t108">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t108q1" data-ans="3"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者錯誤？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">勢「傾」西北：斜</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">「國朝」以來木工：本朝</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">而「制度」甚精：規劃、設計</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">其用心之精，「蓋」如此：覆蓋</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「蓋」在這裡表示推測，是「大概」：他用心的精細大概就像這樣，解釋成「覆蓋」錯誤。「制度」是規劃設計、「傾」是斜、「國朝」指本朝（宋朝），都正確。</span></div></div><div class="quiz-card" data-qid="t108q2" data-ans="1"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>根據本文，下列敘述何者正確？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">塔剛建成時，塔身向東南方傾斜</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">開寶寺塔是京城所有塔中最高的一座</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">預浩預計要一百多年，塔身才會被吹正</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">人們發現塔身傾斜，便要求預浩重建</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「開寶寺塔在京師諸塔中最高」。塔是「勢傾西北」；「吹之不百年」是不到一百年；人們只是「怪而問之」，沒有要求重建。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t109" data-no="109">
+  <header class="story-head">
+    <span class="story-no">109</span>
+    <div class="story-title"><h3>桃李不言</h3><p class="story-meta">《史記》<i>・</i>人物故事<i>・</i>以德服人</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p><span class="annot" tabindex="0" role="button" data-n="1" data-note="余：我，指《史記》的作者司馬遷。">余</span>睹<span class="annot" tabindex="0" role="button" data-n="2" data-note="李將軍：漢代名將李廣，一生抗擊匈奴，戰功彪炳，匈奴懼怕他，稱他為「飛將軍」。">李將軍</span><span class="annot" tabindex="0" role="button" data-n="3" data-note="恂恂：誠懇敦厚的樣子。音ㄒㄩㄣˊ ㄒㄩㄣˊ。"><ruby>恂<rt>ㄒㄩㄣˊ</rt></ruby><ruby>恂<rt>ㄒㄩㄣˊ</rt></ruby></span>如<span class="annot" tabindex="0" role="button" data-n="4" data-note="鄙人：質樸淺陋的人。">鄙人</span>，口不能<span class="annot" tabindex="0" role="button" data-n="5" data-note="道：說、談。">道</span>辭。及死之日，天下知與不知，皆為盡哀。彼其忠實心誠信於士大夫也。<span class="annot" tabindex="0" role="button" data-n="6" data-note="諺：民間流傳、具有說理或勸誡意義的話。">諺</span>曰：「桃李不言，下自成<span class="annot" tabindex="0" role="button" data-n="7" data-note="蹊：蹊徑、小路。音ㄒㄧ。"><ruby>蹊<rt>ㄒㄧ</rt></ruby></span>。」此言雖小，可以<span class="annot" tabindex="0" role="button" data-n="8" data-note="喻：比喻。">喻</span>大也。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>我看李將軍誠懇敦厚，像個質樸的普通人，嘴裡說不出動聽的言辭。到他去世那天，天下認識他和不認識他的人，都為他極度哀傷。這是因為他忠誠篤實的心，確實取信於士大夫啊！諺語說：「桃樹、李樹不會說話，樹下卻自然被人踩出一條小路。」這句話說的雖是小事，卻可以用來比喻大道理。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc109">一句話說寓意</label>
+    <textarea id="mc109" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">真誠篤實的人不必多說，自然讓人信服、敬重。</p>
+      <p class="mc-keys">關鍵詞：<b>以德服人</b>、<b>真誠篤實</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t109">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t109">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t109q1" data-ans="2"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">「及」死之日：以及</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">「諺」曰：古代的書籍</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">可以「喻」大也：比喻</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">余「睹」李將軍：打賭</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「喻」是比喻：這句諺語說的雖是小事，卻能比喻大道理。「睹」是看見（不是打賭的「賭」）；「及」是等到；「諺」是民間流傳、具有道理的話。</span></div></div><div class="quiz-card" data-qid="t109q2" data-ans="1"><p class="quiz-q"><span class="qn">2</span><span class="qtag">文意</span>「天下知與不知，皆為盡哀」的意思是？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">天下人都知道他心中非常哀傷</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">認識和不認識他的人，都為他極度哀傷</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">有學問和沒學問的人，都替他哀傷</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">聽到和沒聽到消息的人，都覺得哀傷</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「知」是認識，「知與不知」指認識他和不認識他的人；「盡哀」是竭盡哀思。連不認識李廣的人都哀悼他，可見他深得人心。</span></div></div>
+  </div>
+</article>
+<article class="story" id="t110" data-no="110">
+  <header class="story-head">
+    <span class="story-no">110</span>
+    <div class="story-title"><h3>朝三暮四</h3><p class="story-meta">《列子》<i>・</i>寓言<i>・</i>看清實質</p></div>
+    <button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button>
+  </header>
+  <div class="story-body">
+    <div class="original"><p>宋有<span class="annot" tabindex="0" role="button" data-n="1" data-note="狙公：善養猴子的人。狙，音ㄐㄩ。"><ruby>狙<rt>ㄐㄩ</rt></ruby>公</span>者，愛<span class="annot" tabindex="0" role="button" data-n="2" data-note="狙：獼猴。">狙</span>，養之成群。能<span class="annot" tabindex="0" role="button" data-n="3" data-note="解：理解、懂得。">解</span>狙之意，狙亦得公之心。<span class="annot" tabindex="0" role="button" data-n="4" data-note="損：減少。">損</span>其<span class="annot" tabindex="0" role="button" data-n="5" data-note="家口：家中人口的食糧。">家口</span>，<span class="annot" tabindex="0" role="button" data-n="6" data-note="充：滿足。">充</span>狙之欲。<span class="annot" tabindex="0" role="button" data-n="7" data-note="俄而：不久。">俄而</span><span class="annot" tabindex="0" role="button" data-n="8" data-note="匱：缺乏。音ㄎㄨㄟˋ。"><ruby>匱<rt>ㄎㄨㄟˋ</rt></ruby></span>焉，將限其食，恐眾狙之不<span class="annot" tabindex="0" role="button" data-n="9" data-note="馴：順從。音ㄒㄩㄣˊ。"><ruby>馴<rt>ㄒㄩㄣˊ</rt></ruby></span>於己也。先<span class="annot" tabindex="0" role="button" data-n="10" data-note="誑：說謊、欺騙。音ㄎㄨㄤˊ。"><ruby>誑<rt>ㄎㄨㄤˊ</rt></ruby></span>之曰：「與<span class="annot" tabindex="0" role="button" data-n="11" data-note="若：你們。">若</span><span class="annot" tabindex="0" role="button" data-n="12" data-note="芧：橡樹的果實。音ㄒㄩˋ。"><ruby>芧<rt>ㄒㄩˋ</rt></ruby></span>，朝三而暮四，足乎？」眾狙皆起而怒。俄而曰：「與若芧，朝四而暮三，足乎？」眾狙皆<span class="annot" tabindex="0" role="button" data-n="13" data-note="伏：趴在地上。">伏</span>而喜。</p></div>
+    <div class="translation"><div class="translation-label">整段白話</div><p>宋國有個養猴子的老人，喜愛猴子，養了一大群。他能理解猴子的心意，猴子也懂得他的心思。他減少家人的糧食，來滿足猴子的食欲。不久家中糧食缺乏了，他打算限制猴子的食物，又怕猴子們不順從自己，就先騙牠們說：「給你們橡實，早上三顆、晚上四顆，夠嗎？」猴子們都站起來發怒。過了一會兒，他又說：「給你們橡實，早上四顆、晚上三顆，夠嗎？」猴子們都趴在地上，十分高興。</p></div>
+  </div>
+  <div class="moral-check">
+    <label class="mc-label" for="mc110">一句話說寓意</label>
+    <textarea id="mc110" rows="2" placeholder="先用自己的話寫一句：這篇想說什麼道理？"></textarea>
+    <button type="button" class="mc-reveal" aria-expanded="false">對照參考說法</button>
+    <div class="mc-answer">
+      <p class="mc-ref">不要被表面的說法迷惑，要看清事情的實質。</p>
+      <p class="mc-keys">關鍵詞：<b>名異實同</b>、<b>看清實質</b></p>
+      <div class="mc-rate" role="group" aria-label="自我評量"><span>我的說法</span><button type="button" data-rate="got">抓到重點</button><button type="button" data-rate="miss">還差一點</button></div>
+    </div>
+  </div>
+  <div class="practice quiz-group" data-group="t110">
+    <div class="practice-head"><span>練習</span><button type="button" class="reset" data-reset="t110">重做這兩題</button></div>
+    <div class="quiz-card" data-qid="t110q1" data-ans="3"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字義</span>下列文中「 」的字詞解釋，何者正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">與「若」芧：好像</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">先「誑」之曰：安撫</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">能「解」狙之意：解除</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">「俄而」匱焉：不久</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「俄而」是不久。「解」是理解、懂得；「誑」是說謊欺騙，不是安撫；「若」是你們。</span></div></div><div class="quiz-card" data-qid="t110q2" data-ans="0"><p class="quiz-q"><span class="qn">2</span><span class="qtag">內容</span>根據本文，下列敘述何者正確？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">狙公曾減少家人的糧食，來滿足猴子</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">狙公養的猴子不多，糧食卻很快就不夠了</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">猴子聽到「朝三而暮四」時，都趴下來歡喜</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">狙公因為討厭猴子，才限制牠們的食物</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「損其家口，充狙之欲」：減少家人的糧食來滿足猴子。狙公是因為糧食缺乏才限制食物，並非討厭猴子；原文說「養之成群」，猴子很多；聽到「朝三而暮四」時，猴子是「起而怒」。</span></div></div>
+  </div>
+</article>
+  </section>
+
+  <section class="section" id="words">
+    <div class="section-head"><span class="section-label">二</span><h2>跨篇字詞整理</h2><span class="section-en">WORD BANK</span></div>
+    <p class="section-intro">同一個字在不同篇章裡意思不同，要回到句子裡判斷。</p>
+    <div class="table-wrap"><table class="word-table"><thead><tr><th>字詞</th><th>類型</th><th>文中意思</th><th>例句（篇號）</th></tr></thead><tbody><tr><td data-label="字詞" class="word">之</td><td data-label="類型"><span class="wtag tg-teal">一字多義</span></td><td data-label="文中意思">往、到／的／代詞（他、這件事）</td><td data-label="例句">曾子之妻之市（101）；其子隨之而泣（101）</td></tr><tr><td data-label="字詞" class="word">若</td><td data-label="類型"><span class="wtag tg-teal">一字多義</span></td><td data-label="文中意思">你們／像／如果</td><td data-label="例句">與若芧（110）；巍巍乎若太山（106）；若無眉（102）</td></tr><tr><td data-label="字詞" class="word">焉</td><td data-label="類型"><span class="wtag tg-teal">一字多義</span></td><td data-label="文中意思">於之（指「於虎」）／句末語氣詞</td><td data-label="例句">吾夫又死焉（104）；俄而匱焉（110）</td></tr><tr><td data-label="字詞" class="word">故</td><td data-label="類型"><span class="wtag tg-teal">一字多義</span></td><td data-label="文中意思">從前／老的、舊的</td><td data-label="例句">故所舉荊州茂才（107）；故人知君（107）</td></tr><tr><td data-label="字詞" class="word">且</td><td data-label="類型"><span class="wtag tg-gold">常見虛詞</span></td><td data-label="文中意思">將要</td><td data-label="例句">引酒且飲之（105）</td></tr><tr><td data-label="字詞" class="word">安</td><td data-label="類型"><span class="wtag tg-gold">常見虛詞</span></td><td data-label="文中意思">怎麼</td><td data-label="例句">子安能為之足（105）</td></tr><tr><td data-label="字詞" class="word">去</td><td data-label="類型"><span class="wtag tg-olive">古今異義</span></td><td data-label="文中意思">離開（今多指「前往」）</td><td data-label="例句">何為不去也（104）</td></tr><tr><td data-label="字詞" class="word">嬰兒</td><td data-label="類型"><span class="wtag tg-olive">古今異義</span></td><td data-label="文中意思">小孩（今多指出生不久的幼兒）</td><td data-label="例句">嬰兒非與戲也（101）</td></tr><tr><td data-label="字詞" class="word">鄙人</td><td data-label="類型"><span class="wtag tg-olive">古今異義</span></td><td data-label="文中意思">質樸淺陋的人（今多用來自稱）</td><td data-label="例句">恂恂如鄙人（109）</td></tr><tr><td data-label="字詞" class="word">遺</td><td data-label="類型"><span class="wtag tg-rose">破音字</span></td><td data-label="文中意思">ㄨㄟˋ，贈送（遺失的遺讀ㄧˊ）</td><td data-label="例句">懷金十斤以遺震（107）</td></tr><tr><td data-label="字詞" class="word">識</td><td data-label="類型"><span class="wtag tg-rose">破音字</span></td><td data-label="文中意思">ㄓˋ，記住（認識的識讀ㄕˋ）</td><td data-label="例句">小子識之（104）</td></tr></tbody></table></div>
+  </section>
+
+  <section class="section" id="idioms">
+    <div class="section-head"><span class="section-label">三</span><h2>從這十篇來的成語</h2><span class="section-en">IDIOMS</span></div>
+    <div class="idiom-grid"><div class="idiom"><b>畫蛇添足</b><p>多此一舉，反而弄巧成拙。</p><small>出自〈畫蛇添足〉</small></div><div class="idiom"><b>朝三暮四</b><p>故事中狙公換個說法就騙過猴子；後來多比喻心意不定、反覆無常。</p><small>出自〈朝三暮四〉</small></div><div class="idiom"><b>高山流水</b><p>比喻知音難遇，也形容樂曲高妙。</p><small>出自〈高山流水〉</small></div><div class="idiom"><b>破琴絕弦</b><p>毀琴斷弦，表示失去知音、不再彈琴。</p><small>出自〈高山流水〉</small></div><div class="idiom"><b>苛政猛於虎</b><p>苛刻暴虐的政令比老虎還可怕。</p><small>出自〈苛政猛於虎〉</small></div><div class="idiom"><b>暮夜懷金</b><p>在夜裡帶著財物送人，指暗中行賄。</p><small>出自〈楊震不受賄〉</small></div><div class="idiom"><b>一介不取</b><p>一分一毫也不隨便拿取，形容操守清廉。</p><small>延伸補充：與〈楊震不受賄〉的清廉有關</small></div><div class="idiom"><b>桃李不言，下自成蹊</b><p>為人真誠篤實，不必宣揚，自然受人敬仰。</p><small>出自〈桃李不言〉</small></div><div class="idiom"><b>桑榆暮景</b><p>比喻人的晚年。</p><small>相關：〈遠公講學〉「桑榆之光」</small></div></div>
+    <h3 class="sub-head">成語填空：選出最適合填入＿＿＿＿的成語</h3>
+    <div class="scene-grid quiz-group" data-group="scenes"><div class="scene" data-sid="s1"><span class="scene-no">填空 1</span><p>小宇的報告已經寫好結論，又硬加一段和主題無關的笑話，結果被老師扣分，真是＿＿＿＿。</p><div class="scene-opts" role="group" aria-label="填空 1 的成語"><button type="button" data-ok="0">錦上添花</button><button type="button" data-ok="1">畫蛇添足</button><button type="button" data-ok="0">朝三暮四</button></div><p class="scene-fb" aria-live="polite" data-fb="已經完成還多加，反而壞事，是畫蛇添足；錦上添花是好上加好。"></p></div><div class="scene" data-sid="s2"><span class="scene-no">填空 2</span><p>他做事＿＿＿＿，今天說要學畫畫，明天又改學吉他，結果什麼都沒學成。</p><div class="scene-opts" role="group" aria-label="填空 2 的成語"><button type="button" data-ok="1">朝三暮四</button><button type="button" data-ok="0">高山流水</button><button type="button" data-ok="0">破琴絕弦</button></div><p class="scene-fb" aria-live="polite" data-fb="心意不定、反覆無常，可用朝三暮四形容。"></p></div><div class="scene" data-sid="s3"><span class="scene-no">填空 3</span><p>班長不擅言辭，卻總默默幫同學補筆記，畢業時全班都寫卡片謝謝她，正所謂＿＿＿＿。</p><div class="scene-opts" role="group" aria-label="填空 3 的成語"><button type="button" data-ok="1">桃李不言，下自成蹊</button><button type="button" data-ok="0">一介不取</button><button type="button" data-ok="0">高山流水</button></div><p class="scene-fb" aria-live="polite" data-fb="不靠言語，以真誠的行動讓人自然敬重，就是桃李不言，下自成蹊。"></p></div><div class="scene" data-sid="s4"><span class="scene-no">填空 4</span><p>好友一聽他彈的新曲，就說出曲中的思鄉之情，這份＿＿＿＿的情誼令人羨慕。</p><div class="scene-opts" role="group" aria-label="填空 4 的成語"><button type="button" data-ok="0">桑榆暮景</button><button type="button" data-ok="0">破琴絕弦</button><button type="button" data-ok="1">高山流水</button></div><p class="scene-fb" aria-live="polite" data-fb="能從音樂聽出對方的心意，是知音，可用高山流水形容；破琴絕弦是失去知音之後的事。"></p></div><div class="scene" data-sid="s5"><span class="scene-no">填空 5</span><p>合作多年的搭檔過世後，大提琴家從此封琴、不再演奏，令人想起＿＿＿＿的典故。</p><div class="scene-opts" role="group" aria-label="填空 5 的成語"><button type="button" data-ok="1">破琴絕弦</button><button type="button" data-ok="0">朝三暮四</button><button type="button" data-ok="0">一介不取</button></div><p class="scene-fb" aria-live="polite" data-fb="失去知音而不再彈琴，正是伯牙「破琴絕弦」。"></p></div><div class="scene" data-sid="s6"><span class="scene-no">填空 6</span><p>當地賦稅沉重、刑罰嚴苛，百姓寧可躲進野獸出沒的深山，可見＿＿＿＿。</p><div class="scene-opts" role="group" aria-label="填空 6 的成語"><button type="button" data-ok="0">暮夜懷金</button><button type="button" data-ok="0">畫蛇添足</button><button type="button" data-ok="1">苛政猛於虎</button></div><p class="scene-fb" aria-live="polite" data-fb="寧可冒猛獸之險也要躲避暴政，正是苛政猛於虎。"></p></div><div class="scene" data-sid="s7"><span class="scene-no">填空 7</span><p>他當了二十年採購，廠商送來的禮一律退回，真是＿＿＿＿。</p><div class="scene-opts" role="group" aria-label="填空 7 的成語"><button type="button" data-ok="1">一介不取</button><button type="button" data-ok="0">暮夜懷金</button><button type="button" data-ok="0">畫蛇添足</button></div><p class="scene-fb" aria-live="polite" data-fb="一分一毫都不隨便拿，是一介不取；「暮夜懷金」是指送禮行賄的人。"></p></div></div>
+    <div class="scene-foot"><span id="sceneScore">答對 0 / 7</span><button type="button" class="reset" data-reset="scenes">重做填空題</button></div>
+  </section>
+
+  <section class="section" id="final">
+    <div class="section-head"><span class="section-label">四</span><h2>綜合測驗</h2><span class="section-en">FINAL CHECK</span></div>
+    <p class="section-intro">十篇混合：字音、字義、修辭、人物、出處、成語與主旨。</p>
+    <div class="quiz-group" data-group="final"><div class="quiz-card" data-qid="fq1" data-ans="2"><p class="quiz-q"><span class="qn">1</span><span class="qtag">字音</span>下列「 」中的字，何者讀音正確？</p><div class="quiz-options" role="group" aria-label="第 1 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">與若「芧」：ㄩˋ</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">「謁」見：ㄏㄜˋ</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">為女殺「彘」：ㄓˋ</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">賜其舍人「卮」酒：ㄨㄟˊ</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「彘」讀ㄓˋ，是豬。「卮」讀ㄓ，不要看成「危」；「芧」讀ㄒㄩˋ，不要看成「芋」；「謁」讀ㄧㄝˋ。</span></div></div><div class="quiz-card" data-qid="fq2" data-ans="0"><p class="quiz-q"><span class="qn">2</span><span class="qtag">字音</span>下列各組「 」中的字，何者讀音相同？</p><div class="quiz-options" role="group" aria-label="第 2 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">懷金十斤以「遺」震／餽「遺」</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">小子「識」之／認「識」朋友</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">其母曰：「女」還／「女」兒</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">壹似「重」有憂者／「重」量</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>兩個「遺」都是贈送，讀ㄨㄟˋ。「女還」的「女」通「汝」讀ㄖㄨˇ，「女兒」讀ㄋㄩˇ；「識」：記住讀ㄓˋ，認識讀ㄕˋ；「重」：重疊讀ㄔㄨㄥˊ，重量讀ㄓㄨㄥˋ。</span></div></div><div class="quiz-card" data-qid="fq3" data-ans="3"><p class="quiz-q"><span class="qn">3</span><span class="qtag">字義</span>下列各組「 」內的字，何者用法相同？</p><div class="quiz-options" role="group" aria-label="第 3 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">曾子之妻「之」市／其子隨「之」而泣</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">伯牙「鼓」琴／敲鑼打「鼓」</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">「若」無眉／與「若」芧</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">曾子欲捕彘殺「之」／使子路問「之」</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>兩個「之」都是代詞（分別代替豬和婦人）。「之市」的「之」是往，「隨之」的「之」是代詞；「若無眉」是如果，「與若」是你們；「鼓琴」的「鼓」是彈奏（動詞），「打鼓」的「鼓」是樂器（名詞）。</span></div></div><div class="quiz-card" data-qid="fq4" data-ans="2"><p class="quiz-q"><span class="qn">4</span><span class="qtag">修辭</span>下列文句，何者沒有使用譬喻？</p><div class="quiz-options" role="group" aria-label="第 4 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">亦如世有賓客，何益主人</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">桑榆之光，理無遠照</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">天知，神知，我知，子知</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">巍巍乎若太山</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「天知，神知，我知，子知」連用「知」字，是類疊，沒有比喻。「若太山」用喻詞「若」；「桑榆之光」以夕陽餘暉比喻晚年；「亦如世有賓客」以賓客比喻眉毛。</span></div></div><div class="quiz-card" data-qid="fq5" data-ans="1"><p class="quiz-q"><span class="qn">5</span><span class="qtag">人物</span>下列人物與性格的配對，何者正確？</p><div class="quiz-options" role="group" aria-label="第 5 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">王密：清廉自守，不收財物</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">曾子：重視誠信，以身作則</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">畫蛇的舍人：謙虛謹慎，不爭先</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">狙公：誠實不欺，待猴寬厚</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>曾子堅持兌現妻子對孩子的承諾，因為欺騙孩子就是教孩子欺騙。狙公「先誑之」，是用話欺騙猴子；王密夜裡送金，是行賄；先畫好蛇的人得意炫技，並不謙虛。</span></div></div><div class="quiz-card" data-qid="fq6" data-ans="1"><p class="quiz-q"><span class="qn">6</span><span class="qtag">出處</span>下列篇章與出處的配對，何者正確？</p><div class="quiz-options" role="group" aria-label="第 6 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">〈桃李不言〉：《後漢書》</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">〈苛政猛於虎〉：《禮記》</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">〈朝三暮四〉：《世說新語》</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">〈畫蛇添足〉：《韓非子》</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>〈苛政猛於虎〉出自《禮記》。〈畫蛇添足〉出自《戰國策》，〈桃李不言〉出自《史記》，〈朝三暮四〉出自《列子》。</span></div></div><div class="quiz-card" data-qid="fq7" data-ans="3"><p class="quiz-q"><span class="qn">7</span><span class="qtag">文體</span>下列篇章與其性質的說明，何者正確？</p><div class="quiz-options" role="group" aria-label="第 7 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">〈預浩造塔〉：作者虛構人物來說明道理</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">〈桃李不言〉：借植物來說理的寓言故事</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">〈爭高下〉：記錄唐代人物之間的真實對話</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">〈楊震不受賄〉：記載史書中真實人物的言行</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>楊震的事蹟見於《後漢書》，是史書記載的真實人物。〈爭高下〉讓口、鼻、眼、眉像人一樣說話，是虛構的寓言；預浩是北宋真實的工匠（一般寫作喻皓）；〈桃李不言〉是司馬遷評論李廣，只是引用了「桃李」諺語。</span></div></div><div class="quiz-card" data-qid="fq8" data-ans="3"><p class="quiz-q"><span class="qn">8</span><span class="qtag">成語</span>下列「 」中的成語，何者使用正確？</p><div class="quiz-options" role="group" aria-label="第 8 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">這道湯本來就好喝，加了蛤蜊更鮮甜，真是「畫蛇添足」</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">這位老師上課口才一流，學生都稱讚他「桃李不言，下自成蹊」</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">阿明把撿到的錢包交給警察，大家都說他「暮夜懷金」</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">爺爺已到「桑榆暮景」的年紀，仍每天到社區教小朋友寫書法</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「桑榆暮景」比喻人的晚年，用法正確。「畫蛇添足」是多此一舉、反而壞事，湯變得更好喝不符合；「桃李不言」強調不靠言語而以德行服人，與「口才一流」矛盾；「暮夜懷金」指暗中行賄，不是拾金不昧。</span></div></div><div class="quiz-card" data-qid="fq9" data-ans="1"><p class="quiz-q"><span class="qn">9</span><span class="qtag">主旨</span>下列篇章與其說明的道理，配對何者正確？</p><div class="quiz-options" role="group" aria-label="第 9 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">〈遠公講學〉：年紀大了，就該把講學交給年輕人</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">〈曾子殺彘〉：答應孩子的事要做到，孩子才會守信</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">〈楊震不受賄〉：老朋友互相照顧，收下心意也無妨</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">〈桃李不言〉：說話要懇切動聽，才能讓別人信服</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>曾子說「今子欺之，是教子欺也」，所以堅持兌現承諾。李廣「口不能道辭」，靠的是誠心而非口才；楊震正是拒收老部屬的黃金；遠公「雖老，講論不輟」，並沒有退下。</span></div></div><div class="quiz-card" data-qid="fq10" data-ans="1"><p class="quiz-q"><span class="qn">10</span><span class="qtag">敘述</span>下列文句，何者是作者直接評論人物，而不是文中人物說的話？</p><div class="quiz-options" role="group" aria-label="第 10 題選項"><button type="button" data-i="0"><span class="opt-letter">(A)</span><span class="opt-text">嬰兒非有知也，待父母而學也</span></button><button type="button" data-i="1"><span class="opt-letter">(B)</span><span class="opt-text">彼其忠實心誠信於士大夫也</span></button><button type="button" data-i="2"><span class="opt-letter">(C)</span><span class="opt-text">善哉乎鼓琴！巍巍乎若太山</span></button><button type="button" data-i="3"><span class="opt-letter">(D)</span><span class="opt-text">蛇固無足，子安能為之足</span></button></div><div class="quiz-explain" aria-live="polite"><b class="verdict"></b><span>「彼其忠實心誠信於士大夫也」是司馬遷（文中的「余」）對李廣的評論。「善哉乎鼓琴！巍巍乎若太山」是鍾子期說的，「嬰兒非有知也，待父母而學也」是曾子說的，「蛇固無足，子安能為之足」是後畫好蛇的舍人說的。</span></div></div></div>
+    <div class="final-summary" aria-live="polite"><p id="finalMsg"></p><p id="moralTally"></p></div>
+    <button type="button" class="reset reset-final" data-reset="final">重新作答綜合測驗</button>
+  </section>
+</main>
+<footer>
+  <p>文言短文十篇．互動國文講義｜原文、注釋依講義第 101–110 篇（出版社、版本未標示）</p>
+  <p>出處與成語釋義另參考教育部《成語典》、香港教育局《積累與感興》等資料；僅供學習使用。</p>
+</footer>
+<div id="glossTip" role="tooltip"></div>
+<noscript><p class="noscript">講義內容可直接閱讀；注釋、語譯與測驗需要啟用 JavaScript。</p></noscript>
+<script>
+(function(){
+  'use strict';
+  var TOTAL = 30;
+  var body = document.body;
+
+  /* 注音、全文語譯開關 */
+  var zy = document.getElementById('toggleZhuyin');
+  zy.addEventListener('change', function(){ body.classList.toggle('hide-zhuyin', !zy.checked); });
+  var tr = document.getElementById('toggleTrans');
+  tr.addEventListener('change', function(){
+    body.classList.toggle('show-all-trans', tr.checked);
+    document.querySelectorAll('.story').forEach(function(s){ syncTransBtn(s); });
+  });
+
+  function syncTransBtn(story){
+    var btn = story.querySelector('.translation-btn');
+    var open = story.classList.contains('open') || tr.checked;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? '收起語譯' : '看整段語譯';
+  }
+  document.querySelectorAll('.story').forEach(function(story){
+    story.querySelector('.translation-btn').addEventListener('click', function(){
+      if (tr.checked) { tr.checked = false; body.classList.remove('show-all-trans'); document.querySelectorAll('.story').forEach(function(s){ s.classList.add('open'); }); }
+      story.classList.toggle('open');
+      document.querySelectorAll('.story').forEach(function(s){ syncTransBtn(s); });
+    });
+  });
+
+  /* 注釋提示框 */
+  var tip = document.getElementById('glossTip');
+  var activeAnnot = null;
+  function hideTip(){ tip.classList.remove('show'); if (activeAnnot) activeAnnot.classList.remove('active'); activeAnnot = null; }
+  function showTip(el){
+    if (activeAnnot === el) { hideTip(); return; }
+    hideTip();
+    activeAnnot = el; el.classList.add('active');
+    tip.textContent = el.getAttribute('data-note');
+    tip.classList.add('show');
+    var r = el.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = Math.min(Math.max(12, r.left + r.width/2 - tw/2), window.innerWidth - tw - 12);
+    var top = r.bottom + 8;
+    if (top + th > window.innerHeight - 8) top = r.top - th - 8;
+    tip.style.left = left + 'px'; tip.style.top = Math.max(8, top) + 'px';
+  }
+  document.querySelectorAll('.annot').forEach(function(a){
+    a.addEventListener('click', function(e){ e.stopPropagation(); showTip(a); });
+    a.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showTip(a); } });
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.annot')) hideTip(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', function(){
+    if (!activeAnnot) return;
+    var r = activeAnnot.getBoundingClientRect();
+    if (r.bottom < 60 || r.top > window.innerHeight) { hideTip(); return; }
+    var top = r.bottom + 8, th = tip.offsetHeight;
+    if (top + th > window.innerHeight - 8) top = r.top - th - 8;
+    tip.style.top = Math.max(8, top) + 'px';
+  }, {passive:true});
+  window.addEventListener('resize', hideTip);
+
+  /* 寓意自評 */
+  var tally = {};
+  document.querySelectorAll('.moral-check').forEach(function(mc){
+    var no = mc.closest('.story').getAttribute('data-no');
+    var rev = mc.querySelector('.mc-reveal');
+    rev.addEventListener('click', function(){
+      var on = !mc.classList.contains('revealed');
+      mc.classList.toggle('revealed', on);
+      rev.setAttribute('aria-expanded', on ? 'true' : 'false');
+      rev.textContent = on ? '收起參考說法' : '對照參考說法';
+      if (on && !tally[no]) tally[no] = 'seen';
+      updateTally();
+    });
+    mc.querySelectorAll('.mc-rate button').forEach(function(b){
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        mc.querySelectorAll('.mc-rate button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        tally[no] = b.getAttribute('data-rate');
+        updateTally();
+      });
+    });
+  });
+  function updateTally(){
+    var seen = 0, got = 0;
+    Object.keys(tally).forEach(function(k){ seen++; if (tally[k] === 'got') got++; });
+    document.getElementById('moralTally').textContent = seen ? '寓意自評：已對照 ' + seen + ' / 10 篇，抓到重點 ' + got + ' 篇' : '';
+  }
+
+  /* 單選題：每題只計一次分 */
+  var state = {}; // qid -> true/false
+  function refreshScore(){
+    var a = 0, s = 0;
+    Object.keys(state).forEach(function(k){ a++; if (state[k]) s++; });
+    document.getElementById('answered').textContent = a;
+    document.getElementById('score').textContent = s;
+    updateFinal();
+  }
+  function answer(card, btn){
+    var qid = card.getAttribute('data-qid');
+    if (qid in state) return;
+    var ans = +card.getAttribute('data-ans');
+    var pick = +btn.getAttribute('data-i');
+    var btns = card.querySelectorAll('.quiz-options button');
+    btns.forEach(function(b, i){ b.disabled = true; if (i === ans) b.classList.add('correct'); });
+    if (pick !== ans) btn.classList.add('wrong');
+    state[qid] = (pick === ans);
+    var v = card.querySelector('.verdict');
+    v.textContent = pick === ans ? '✓ 答對了' : '✗ 正解是 (' + 'ABCD'.charAt(ans) + ')';
+    v.className = 'verdict ' + (pick === ans ? 'is-right' : 'is-wrong');
+    card.querySelector('.quiz-explain').classList.add('show');
+    refreshScore();
+  }
+  document.querySelectorAll('.quiz-card').forEach(function(card){
+    card.querySelectorAll('.quiz-options button').forEach(function(btn){
+      btn.addEventListener('click', function(){ answer(card, btn); });
+    });
+  });
+  function resetCards(group){
+    group.querySelectorAll('.quiz-card').forEach(function(card){
+      delete state[card.getAttribute('data-qid')];
+      card.querySelectorAll('.quiz-options button').forEach(function(b){ b.disabled = false; b.classList.remove('correct', 'wrong'); });
+      card.querySelector('.quiz-explain').classList.remove('show');
+      var v = card.querySelector('.verdict'); v.textContent = ''; v.className = 'verdict';
+    });
+    refreshScore();
+  }
+
+  /* 綜合測驗結語 */
+  function updateFinal(){
+    var cards = document.querySelectorAll('[data-group="final"] .quiz-card');
+    var done = 0, right = 0;
+    cards.forEach(function(c){ var q = c.getAttribute('data-qid'); if (q in state) { done++; if (state[q]) right++; } });
+    var msg = '';
+    if (done === cards.length) {
+      if (right === cards.length) msg = '全對！十篇都讀通了。';
+      else if (right >= 8) msg = '答對 ' + right + ' / 10，很穩。回頭看看錯的那題詳解。';
+      else if (right >= 6) msg = '答對 ' + right + ' / 10，再看一次字詞整理和錯題詳解。';
+      else msg = '答對 ' + right + ' / 10，建議回到各篇，先看整段語譯再重做。';
+    } else if (done) {
+      msg = '綜合測驗已答 ' + done + ' / 10';
+    }
+    document.getElementById('finalMsg').textContent = msg;
+  }
+
+  /* 情境選填 */
+  var sceneState = {};
+  function sceneScore(){
+    var r = 0, n = document.querySelectorAll('.scene').length;
+    Object.keys(sceneState).forEach(function(k){ if (sceneState[k]) r++; });
+    document.getElementById('sceneScore').textContent = '答對 ' + r + ' / ' + n;
+  }
+  document.querySelectorAll('.scene').forEach(function(sc){
+    var sid = sc.getAttribute('data-sid');
+    var fb = sc.querySelector('.scene-fb');
+    sc.querySelectorAll('.scene-opts button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (sid in sceneState) return;
+        var ok = btn.getAttribute('data-ok') === '1';
+        sc.querySelectorAll('.scene-opts button').forEach(function(b){ b.disabled = true; if (b.getAttribute('data-ok') === '1') b.classList.add('correct'); });
+        if (!ok) btn.classList.add('wrong');
+        sceneState[sid] = ok;
+        fb.innerHTML = '';
+        var b = document.createElement('b'); b.textContent = ok ? '✓ 答對了' : '✗ 再想想'; b.style.color = ok ? 'var(--ok)' : 'var(--bad)';
+        fb.appendChild(b); fb.appendChild(document.createTextNode(fb.getAttribute('data-fb')));
+        sceneScore();
+      });
+    });
+  });
+
+  /* 重做 */
+  document.querySelectorAll('[data-reset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-reset');
+      if (key === 'scenes') {
+        sceneState = {};
+        document.querySelectorAll('.scene').forEach(function(sc){
+          sc.querySelectorAll('.scene-opts button').forEach(function(b){ b.disabled = false; b.classList.remove('correct', 'wrong'); });
+          sc.querySelector('.scene-fb').innerHTML = '';
+        });
+        sceneScore();
+        return;
+      }
+      resetCards(document.querySelector('[data-group="' + key + '"]'));
+    });
+  });
+
+  /* 導覽高亮 */
+  var links = document.querySelectorAll('.jump a');
+  var targets = [];
+  links.forEach(function(a){ var t = document.getElementById(a.getAttribute('data-target')); if (t) targets.push([t, a]); });
+  function onScroll(){
+    var y = 130, cur = null;
+    targets.forEach(function(p){ if (p[0].getBoundingClientRect().top <= y) cur = p[1]; });
+    links.forEach(function(a){ a.classList.toggle('active', a === cur); if (a === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (cur && cur.scrollIntoView && cur.dataset.shown !== '1') {
+      links.forEach(function(a){ a.dataset.shown = ''; });
+      cur.dataset.shown = '1';
+      var nav = cur.parentNode; var l = cur.offsetLeft - nav.clientWidth/2 + cur.clientWidth/2;
+      nav.scrollTo({left: l, behavior: 'smooth'});
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  refreshScore();
+})();
+
+</script>
+</body>
+</html>
