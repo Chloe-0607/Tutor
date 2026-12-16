@@ -99,6 +99,7 @@ h2 {font-size:30px;color:var(--deep);margin-bottom:6px}
 .question-nav {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}
 .question-nav button {min-width:32px;padding:4px 7px;font-size:13px;color:var(--lake);border:1px solid #c7d1bf;background:var(--card);border-radius:4px;font-weight:700}
 .question-nav .answered {background:#e2ecd9}
+.question-nav .answered.missed {background:#f5e8df;color:#744531;border-color:#e0c4b3}
 .question-nav button[aria-current] {outline:2px solid var(--lake);outline-offset:1px}
 .score {font:900 29px/1.5 var(--serif);color:var(--deep);margin:7px 0 12px}
 .review {padding:14px 0;border-bottom:1px solid var(--line)}
@@ -397,10 +398,10 @@ function quizMarkup(id) {
   const q=questions[index];
   const pick=round.answers[index];
   const isExam=id==='exam';
-  const revealed=!isExam&&pick!==undefined;
+  const revealed=pick!==undefined;
   const missing=questions.length-Object.keys(round.answers).length;
   const last=index===questions.length-1;
-  const nav=isExam?`<div class="question-nav" role="group" aria-label="測驗題號">${questions.map((_,i)=>`<button type="button" data-action="jump" data-value="${i}" aria-label="第 ${i+1} 題，${round.answers[i]===undefined?'未答':'已答'}" ${i===index?'aria-current="step"':''} class="${round.answers[i]===undefined?'':'answered'}">${i+1}</button>`).join('')}</div>`:'';
+  const nav=isExam?`<div class="question-nav" role="group" aria-label="測驗題號">${questions.map((_,i)=>`<button type="button" data-action="jump" data-value="${i}" aria-label="第 ${i+1} 題，${round.answers[i]===undefined?'未答':correct(questions[i],round.answers[i])?'答對':'答錯'}" ${i===index?'aria-current="step"':''} class="${round.answers[i]===undefined?'':correct(questions[i],round.answers[i])?'answered':'answered missed'}">${i+1}</button>`).join('')}</div>`:'';
   const resetButton=Object.keys(round.answers).length?`<button type="button" class="btn small" data-action="reset" data-label="${isExam?'清除作答':'重做本篇'}">${isExam?'清除作答':'重做本篇'}</button>`:'';
   return `${nav}<div class="exercise-head"><strong>${isExam?q.skill:'即時練習・'+q.skill}</strong><span class="head-tools"><span>第 ${index+1} / ${questions.length} 題</span>${resetButton}</span></div>
   <h4 class="question" id="question-${id}" tabindex="-1">${escapeHTML(q.prompt)}</h4>${optionsMarkup(id,q,pick,revealed)}
@@ -433,7 +434,7 @@ function renderPage(move=false) {
   } else if(active==='compare') {
     $('content').innerHTML=compareMarkup();
   } else {
-    $('content').innerHTML=`<div class="page-heading"><div><h2 id="page-title" tabindex="-1">綜合測驗</h2><p>12 題跨篇閱讀比較，可回看原文；交卷後顯示分數與詳解。</p></div>${summary()}</div><div class="exam-layout"><div id="exam-texts">${rounds.exam.submitted?'<div class="info-card"><h3>作答完成</h3><p>可在錯題解析裡展開原文，重新核對判斷依據。</p></div>':examTexts(exam[rounds.exam.index].source)}</div><section class="exam-panel" id="quiz-exam" data-quiz="exam" aria-label="綜合測驗">${quizMarkup('exam')}</section></div>`;
+    $('content').innerHTML=`<div class="page-heading"><div><h2 id="page-title" tabindex="-1">綜合測驗</h2><p>12 題跨篇閱讀比較，可回看原文；每題選完立即對答案，全部作答後交卷看總分與錯題整理。</p></div>${summary()}</div><div class="exam-layout"><div id="exam-texts">${rounds.exam.submitted?'<div class="info-card"><h3>作答完成</h3><p>可在錯題解析裡展開原文，重新核對判斷依據。</p></div>':examTexts(exam[rounds.exam.index].source)}</div><section class="exam-panel" id="quiz-exam" data-quiz="exam" aria-label="綜合測驗">${quizMarkup('exam')}</section></div>`;
   }
   $('navigation').querySelectorAll('a').forEach(a=>{
     if(a.dataset.page===active) a.setAttribute('aria-current','page');
@@ -496,8 +497,6 @@ $('content').addEventListener('click',event=>{
   save();
   if(action==='add'||action==='remove') {
     (quiz.querySelector('button[data-action="add"],button[data-action="check"]')||$('question-'+id)).focus({preventScroll:true});
-  } else if(id==='exam'&&action==='pick') {
-    quiz.querySelector(`[data-action="pick"][data-value="${pick}"]`).focus({preventScroll:true});
   } else {
     const feedback=$('feedback-'+id);
     const target=feedback&&(action==='pick'||action==='check')?feedback:$('question-'+id);
