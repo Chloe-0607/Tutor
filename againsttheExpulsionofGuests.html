@@ -233,6 +233,9 @@ td.wc{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--mud-deep);fo
 .quiz-btn:hover{transform:translateY(-2px);background:var(--mud);}
 
 footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.85rem;letter-spacing:.05em;}
+.quiz-opt{width:100%;min-height:44px;text-align:left;font-family:inherit;line-height:1.6;background:transparent;color:var(--ink);}
+.quiz-opt:disabled{cursor:default;opacity:1;}
+.quiz-exp{margin-top:12px;padding:12px 16px;border-left:3px solid currentColor;background:rgba(0,0,0,.035);color:var(--ink);font-size:.95rem;line-height:1.85;}
 </style>
 </head>
 <body>
@@ -485,7 +488,7 @@ footer{text-align:center;padding:40px 20px 60px;color:var(--muted);font-size:.85
   <p class="section-intro">十二題選擇題，涵蓋一字多義、古今異義、文意理解、修辭鑑賞、篇章結構與文學常識，難度較高，答對後會立即顯示正確與否。</p>
 
   <div id="quiz"></div>
-  <button class="quiz-btn" onclick="gradeQuiz()">送出答案</button>
+  <button class="quiz-btn" onclick="renderQuiz();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">重新測驗</button>
   <div id="quiz-result"></div>
 </div>
 
@@ -638,109 +641,51 @@ classifyWrap.addEventListener('click', (e)=>{
 
 /* ---------- quiz ---------- */
 const QUIZ = [
-  {
-    tag:'一字多義',
-    q:'1.「而陛下說之」的「說」字，意思為何？',
-    options:['述說','遊說','通「悅」，喜愛','解說'],
-    answer:2
-  },
-  {
-    tag:'古今異義',
-    q:'2.「竊以為過矣」的「竊」字，意思最接近下列何者？',
-    options:['偷竊','私下（謙詞）','偷偷摸摸地做壞事','竊取情報'],
-    answer:1
-  },
-  {
-    tag:'特殊用法',
-    q:'3.「向使四君卻客而不內」的「內」字，用法為何？',
-    options:['內部，名詞','通「納」，接納','內心，名詞','由外而內，方位詞'],
-    answer:1
-  },
-  {
-    tag:'文意理解',
-    q:'4. 本文開頭「臣聞吏議逐客，竊以為過矣」，李斯所持的基本立場為何？',
-    options:['贊成逐客，以絕外患','反對逐客，認為逐客乃錯誤決策','保持中立，靜觀其變','建議先逐客，再選擇性召回'],
-    answer:1
-  },
-  {
-    tag:'篇章結構',
-    q:'5. 文中舉繆公、孝公、惠王、昭王四位國君之事例，主要用意為何？',
-    options:['純粹陳述秦國歷史','以史為證，說明秦國之強盛皆賴客卿之功，逐客實為自毀根基','歌頌四位國君的文治武功','說明秦國歷代國君皆善於用兵'],
-    answer:1
-  },
-  {
-    tag:'修辭鑑賞',
-    q:'6.「今陛下致昆山之玉……而陛下說之，何也？」一段運用了下列何種論證方式？',
-    options:['以物喻人，先言秦王愛用異國之物，再反問其為何獨不用異國之人才','純粹描寫宮廷奢華，與逐客之議無關','誇飾秦國物產豐饒','以疑問句表達對秦王品味的讚美'],
-    answer:0
-  },
-  {
-    tag:'文意理解',
-    q:'7.「然則是所重者在乎色樂珠玉，而所輕者在乎人民也」一句，李斯藉此指出秦王施政的什麼盲點？',
-    options:['秦王過於節儉，不懂享受','秦王重視物質享受卻輕忽人才，本末倒置','秦王偏好異國音樂，忽略秦聲傳統','秦王用人唯親，不重才德'],
-    answer:1
-  },
-  {
-    tag:'修辭鑑賞',
-    q:'8.「泰山不讓土壤，故能成其大；河海不擇細流，故能就其深」運用下列何種修辭手法，說明廣納人才之理？',
-    options:['誇飾','設問','譬喻（以自然現象喻治國之道）','頂真'],
-    answer:2
-  },
-  {
-    tag:'文意理解',
-    q:'9.「藉寇兵而齎盜糧」一語，用來比喻逐客政策將導致什麼後果？',
-    options:['秦國糧食短缺，須向他國借糧','驅逐的客卿轉而效力他國，等於資助敵人、壯大對手','秦國軍隊缺乏武器，須向盜賊購買','秦王將糧食贈與友邦，換取和平'],
-    answer:1
-  },
-  {
-    tag:'篇章結構',
-    q:'10. 全文論證脈絡，下列敘述何者正確？',
-    options:['先破後立：先破斥逐客之非，再立論人才之重要','先以史實證客之功，次以物人對比破題重物輕人之非，再以自然設喻明理，終歸結逐客資敵之害','純粹以個人遭遇博取秦王同情','先論後敘，先講道理，再舉例證明'],
-    answer:1
-  },
-  {
-    tag:'文學常識',
-    q:'11. 關於〈諫逐客書〉的寫作背景，下列敘述何者正確？',
-    options:['因韓國派鄭國入秦修渠疲秦，秦宗室大臣藉機主張驅逐所有客卿，李斯亦在被逐之列，遂上書勸諫','因李斯與呂不韋不合，被誣陷而遭驅逐，故上書自辯','因六國聯合抵制秦國商人，李斯代表商界請願','因秦王欲遷都，李斯反對而上此書'],
-    answer:0
-  },
-  {
-    tag:'文學常識',
-    q:'12.〈諫逐客書〉的文體與寫作特色，下列敘述何者最恰當？',
-    options:['屬駢文，句句對仗工整，情感濃烈勝過說理','屬奏議類散文，大量運用排比、對偶句式，氣勢奔騰而說理清晰，終使秦王收回逐客令','屬遊記散文，記敘作者遊歷各國的見聞','屬寓言體，以動物故事諷諭時政'],
-    answer:1
-  }
+  {"tag":"通假字","q":"1. 「而陛下說之」的「說」是什麼意思？","options":["說明，解釋","遊說，勸告","通「悅」，喜愛","傳說，流傳"],"answer":2,"ex":"李斯列舉秦王擁有的珍寶，說「陛下說之」，也就是陛下喜愛這些東西。「說」讀ㄩㄝˋ。"},
+  {"tag":"字義","q":"2. 「竊以為過矣」的「竊」是什麼意思？","options":["私下，表示謙虛","偷取別人的財物","暗中破壞計畫","深切地感到痛恨"],"answer":0,"ex":"「竊以為」是「我私下認為」，臣子對君王說話時用來表示謙虛。"},
+  {"tag":"通假字","q":"3. 「向使四君卻客而不內」的「內」是什麼意思？","options":["內心，想法","內部，裡面","宮內，朝廷","通「納」，接納"],"answer":3,"ex":"「卻客而不內」是拒絕客卿而不接納。「內」在這裡讀ㄋㄚˋ。"},
+  {"tag":"文意","q":"4. 文章開頭說「臣聞吏議逐客，竊以為過矣」。李斯對逐客的立場是什麼？","options":["贊成，認為能減少外國間諜","反對，認為這是錯誤的決定","中立，請秦王和宗室再討論","有條件贊成，只留下有功的人"],"answer":1,"ex":"「過」是錯誤。李斯開門見山表明反對，再逐步說明理由。"},
+  {"tag":"文意","q":"5. 文中舉出繆公、孝公、惠王、昭王任用客卿的事例，用意是什麼？","options":["說明秦國國君都善於作戰","說明宗室比客卿更有才能","說明秦國應恢復古代法律","說明秦國富強得力於客卿"],"answer":3,"ex":"四位國君都任用外來人才而使秦國強盛，李斯用史實證明客卿對秦國有功。"},
+  {"tag":"寫法","q":"6. 李斯提到昆山之玉、隨和之寶等珍物，再談到逐客。這樣寫的用意是什麼？","options":["介紹各地特產，建議秦國發展貿易","用珍寶作對比，指出秦王重物輕人","批評宮廷奢侈，要求秦王生活節儉","稱讚秦國富有，希望得到更多賞賜"],"answer":1,"ex":"這些珍寶都不是秦國出產，秦王卻樂於使用；對外來的人才反而要驅逐，態度前後矛盾。"},
+  {"tag":"文意","q":"7. 李斯認為重視珠玉、輕視人民「非所以跨海內、制諸侯之術也」。這句話的意思是什麼？","options":["應該先渡海，再去攻打各個諸侯","應該把珠玉送給諸侯，換取和平","這樣做無法統一天下、控制諸侯","諸侯都喜愛珠玉，所以容易收買"],"answer":2,"ex":"「跨海內」是統一天下，「術」是方法。李斯提醒秦王，想成就大業就要重視人才。"},
+  {"tag":"修辭","q":"8. 「泰山不讓土壤，故能成其大；河海不擇細流，故能就其深」用自然現象說明廣納人才的道理。這是哪一種修辭？","options":["譬喻","頂真","設問","借代"],"answer":0,"ex":"泰山、河海比喻成就大業的君王，土壤、細流比喻各方人才。這兩句也有對偶的句式。"},
+  {"tag":"文意","q":"9. 「藉寇兵而齎盜糧」比喻逐客會造成什麼後果？","options":["士兵叛逃，帶走軍中武器","趕走人才，等於幫助敵國","國內缺糧，必須向敵人借米","盜賊增加，城中百姓不安"],"answer":1,"ex":"字面是把武器借給敵寇、把糧食送給盜賊。客卿被逐後會為他國效力，反而使敵人更強。"},
+  {"tag":"結構","q":"10. 本文的論證依序是哪一項？","options":["說後果→述身世→舉史實→表歉意","用比喻→寫風景→比珍寶→談戰術","比珍寶→述身世→寫風景→說後果","舉史實→比珍寶→用比喻→說後果"],"answer":3,"ex":"先用四位國君的史實證明客卿有功，再用珍寶對比，接著以泰山、河海設喻，最後說明逐客等於資助敵國。"},
+  {"tag":"文學常識","q":"11. 秦國為什麼會下令驅逐客卿？","options":["韓國派水工鄭國修渠，用意被識破，宗室趁機主張","六國派使者到秦國，要求交還被占領的土地","李斯與其他客卿爭奪官位，被人向秦王告發","秦王打算遷都，客卿全部反對而使秦王生氣"],"answer":0,"ex":"韓國派水工鄭國（人名）入秦修渠，想消耗秦國國力。事情被發現後，宗室大臣便主張驅逐所有客卿，李斯也在名單中。"},
+  {"tag":"文學常識","q":"12. 從寫作對象和目的來看，本文屬於哪一種文章？","options":["書信，向朋友訴說被逐的心情","史傳，客觀記錄秦王的一生","奏議，上書勸秦王收回命令","遊記，記敘遊歷各國的見聞"],"answer":2,"ex":"「書」在這裡是臣子上呈君王的文書。秦王讀後採納李斯的意見，取消了逐客令。"}
 ];
 
 const quizDiv = document.getElementById('quiz');
-QUIZ.forEach((item, qi)=>{
-  const card = document.createElement('div');
-  card.className='quiz-card';
-  card.innerHTML = `<span class="quiz-tag">${item.tag}</span><div class="quiz-q">${item.q}</div>` +
-    item.options.map((opt,oi)=>`
-      <label class="quiz-opt" data-q="${qi}" data-o="${oi}">
-        <input type="radio" name="q${qi}" value="${oi}"> ${opt}
-      </label>
-    `).join('');
-  quizDiv.appendChild(card);
-});
-
-function gradeQuiz(){
-  let score = 0;
-  QUIZ.forEach((item, qi)=>{
-    const selected = document.querySelector(`input[name="q${qi}"]:checked`);
-    const opts = document.querySelectorAll(`.quiz-opt[data-q="${qi}"]`);
-    opts.forEach(opt=>{
-      opt.classList.remove('correct','wrong');
-      const oi = Number(opt.dataset.o);
-      if(oi === item.answer) opt.classList.add('correct');
-      else if(selected && Number(selected.value) === oi) opt.classList.add('wrong');
-    });
-    if(selected && Number(selected.value) === item.answer) score++;
+const quizResult = document.getElementById('quiz-result');
+let quizDone = 0, quizRight = 0;
+/* 點選後立即顯示對錯與詳解，每題只計分一次 */
+function renderQuiz(){
+  quizDone = 0; quizRight = 0; quizDiv.innerHTML = '';
+  quizResult.textContent = `已作答 0／${QUIZ.length}`;
+  QUIZ.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = (item.tag ? `<span class="quiz-tag">${item.tag}</span>` : '') + `<div class="quiz-q">${item.q}</div>` +
+      item.options.map(o=>`<button type="button" class="quiz-opt">${o}</button>`).join('') +
+      '<div class="quiz-exp" role="status" hidden></div>';
+    const btns = [...card.querySelectorAll('.quiz-opt')];
+    btns.forEach((b,i)=>b.addEventListener('click', ()=>{
+      if(card.dataset.done) return;
+      card.dataset.done = '1';
+      const ok = i === item.answer;
+      btns.forEach(x=>x.disabled = true);
+      btns[item.answer].classList.add('correct');
+      if(!ok) b.classList.add('wrong');
+      quizDone++; if(ok) quizRight++;
+      const exp = card.querySelector('.quiz-exp');
+      exp.innerHTML = `<b>${ok ? '✓ 答對了' : '✗ 正解：' + item.options[item.answer]}</b><br>${item.ex}`;
+      exp.hidden = false;
+      quizResult.textContent = `已作答 ${quizDone}／${QUIZ.length}，答對 ${quizRight} 題`;
+    }));
+    quizDiv.appendChild(card);
   });
-  document.getElementById('quiz-result').textContent =
-    `你答對了 ${score} / ${QUIZ.length} 題`;
 }
+renderQuiz();
 </script>
 </body>
 </html>

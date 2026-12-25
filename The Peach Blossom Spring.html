@@ -11,7 +11,7 @@
   --paper:#F6FAFE;
   --paper-deep:#E7F1FB;
   --ink:#3B4A5C;
-  --ink-soft:#8B9BAF;
+  --ink-soft:#5A6B80;
   --pink:#8FC7EF;
   --pink-deep:#4E9BDB;
   --mint:#BFE0F7;
@@ -212,6 +212,9 @@ td.wc{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--pink-deep);f
 .quiz-btn:hover{transform:translateY(-2px);}
 
 footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:.85rem;letter-spacing:.05em;}
+.quiz-opt{width:100%;min-height:44px;text-align:left;font-family:inherit;line-height:1.6;background:transparent;color:var(--ink);}
+.quiz-opt:disabled{cursor:default;opacity:1;}
+.quiz-exp{margin-top:12px;padding:12px 16px;border-left:3px solid currentColor;background:rgba(0,0,0,.035);color:var(--ink);font-size:.95rem;line-height:1.85;}
 </style>
 </head>
 <body>
@@ -448,10 +451,10 @@ footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:
 <!-- ===================== QUIZ ===================== -->
 <div class="wrap" id="quiz-sec">
   <div class="section-title"><span class="num">參</span><h2>自我檢測</h2></div>
-  <p class="section-intro">五題選擇題，測試古今異義、一字多義與文章主旨的理解，答對後會立即顯示正確與否。</p>
+  <p class="section-intro">十題選擇題，涵蓋古今異義、修辭、文意與主旨；點選後立即顯示對錯與詳解。</p>
 
   <div id="quiz"></div>
-  <button class="quiz-btn" onclick="gradeQuiz()">送出答案</button>
+  <button class="quiz-btn" onclick="renderQuiz();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">重新測驗</button>
   <div id="quiz-result"></div>
 </div>
 
@@ -586,67 +589,49 @@ function onCardClick(el){
 
 /* ---------- quiz ---------- */
 const QUIZ = [
-  {
-    q:'1.「阡陌交通」的「交通」，在文中的意思是？',
-    options:['交通運輸事業','田間小路交錯相通','來往交流頻繁','通訊聯絡方便'],
-    answer:1
-  },
-  {
-    q:'2.「率妻子邑人來此絕境」的「妻子」是指？',
-    options:['男子的配偶','妻子和兒女','同鄉的長輩','漁人的家人'],
-    answer:1
-  },
-  {
-    q:'3.「乃不知有漢，無論魏晉」的「無論」意思是？',
-    options:['不管、不論','更不必說','無法討論','沒有評論'],
-    answer:1
-  },
-  {
-    q:'4.「便扶向路」的「扶」字意思是？',
-    options:['用手攙扶','沿著、順著','幫助他人','依靠倚仗'],
-    answer:1
-  },
-  {
-    q:'5. 本文最終「不復得路」、「未果」的結局，最能呼應下列何者？',
-    options:[
-      '桃花源只是漁人的幻覺，並不存在',
-      '寄託作者對理想世界可望而不可即的感慨',
-      '諷刺太守辦事不力',
-      '說明漁人記性不好'
-    ],
-    answer:1
-  }
+  {"q":"1. 「阡陌交通」的「交通」是什麼意思？","options":["來往的車輛很多","彼此交錯相通","村人互相通婚","消息傳遞迅速"],"answer":1,"ex":"「阡陌」是田間小路，「交通」在這裡是交錯相通，和現代指運輸的「交通」不同。"},
+  {"q":"2. 「率妻子邑人來此絕境」的「妻子」指的是誰？","options":["已婚的女子","同鄉的長輩","新婚的夫婦","妻子和兒女"],"answer":3,"ex":"古文的「妻子」常指妻與子，也就是妻子和兒女；現代只指男子的配偶。"},
+  {"q":"3. 「乃不知有漢，無論魏晉」的「無論」是什麼意思？","options":["更不必說","不管如何","無法討論","沒有定論"],"answer":0,"ex":"村人連漢朝都不知道，更不必說之後的魏、晉。這和現代「無論如何」的用法不同。"},
+  {"q":"4. 「便扶向路，處處誌之」的「扶」是什麼意思？","options":["攙扶","依靠","沿著","幫助"],"answer":2,"ex":"「扶向路」是沿著先前的路走，「誌」則是做記號。"},
+  {"q":"5. 村人「便要還家，設酒殺雞作食」，句中的「要」是什麼意思？","options":["想要，希望","必須，應當","要求，命令","同「邀」，邀請"],"answer":3,"ex":"「要」同「邀」。村人邀請漁人到家裡，擺酒殺雞招待他。"},
+  {"q":"6. 「黃髮垂髫，並怡然自樂」的「黃髮垂髫」指的是哪些人？","options":["男人和女人","老人和小孩","主人和客人","農夫和漁夫"],"answer":1,"ex":"老人髮色轉黃，小孩頭髮下垂，作者用特徵代替人物，屬於借代。"},
+  {"q":"7. 村人見到漁人「乃大驚」。依文意推論，最主要的原因是什麼？","options":["認出漁人是失散多年的親人","擔心漁人是官府派來的士兵","長期與外界隔絕，很少見到外人","以為漁人想搶走村中的船隻"],"answer":2,"ex":"村人自述祖先避秦時亂來到這裡，從此不再出去，因此看到外人十分驚訝。"},
+  {"q":"8. 漁人離開前，村人說「不足為外人道也」。這句話的用意是什麼？","options":["希望漁人不要向外人透露這裡","希望漁人帶更多人前來參觀","覺得漁人口才不好，說不清楚","認為外面的人早就知道這裡"],"answer":0,"ex":"字面是「不值得對外面的人說」，其實是委婉請漁人保守祕密，不想被外界打擾。"},
+  {"q":"9. 漁人「處處誌之」，再去尋找時卻「遂迷，不復得路」。這樣的安排有什麼效果？","options":["說明漁人記性不好，做事不夠細心","增添神祕感，暗示理想世界難以尋得","批評太守不肯派人，錯過尋找機會","證明桃花源已被戰火毀壞，無人居住"],"answer":1,"ex":"明明做了記號卻找不到，使桃花源顯得如真似幻，也暗示這樣的理想社會在現實中並不存在。太守其實有派人前往。"},
+  {"q":"10. 下列哪一項最能說明〈桃花源記〉的主旨？","options":["記錄漁人捕魚的經過，介紹水鄉的生活","說明山洞形成的原因，鼓勵人們去探險","讚美太守治理有方，歌頌當時天下太平","描寫安樂的理想社會，寄託對現實的不滿"],"answer":3,"ex":"陶淵明生活在動亂的年代，藉由沒有戰亂、人人自在的桃花源，表達對安定生活的嚮往。"}
 ];
 
 const quizDiv = document.getElementById('quiz');
-QUIZ.forEach((item, qi)=>{
-  const card = document.createElement('div');
-  card.className='quiz-card';
-  card.innerHTML = `<div class="quiz-q">${item.q}</div>` +
-    item.options.map((opt,oi)=>`
-      <label class="quiz-opt" data-q="${qi}" data-o="${oi}">
-        <input type="radio" name="q${qi}" value="${oi}"> ${opt}
-      </label>
-    `).join('');
-  quizDiv.appendChild(card);
-});
-
-function gradeQuiz(){
-  let score = 0;
-  QUIZ.forEach((item, qi)=>{
-    const selected = document.querySelector(`input[name="q${qi}"]:checked`);
-    const opts = document.querySelectorAll(`.quiz-opt[data-q="${qi}"]`);
-    opts.forEach(opt=>{
-      opt.classList.remove('correct','wrong');
-      const oi = Number(opt.dataset.o);
-      if(oi === item.answer) opt.classList.add('correct');
-      else if(selected && Number(selected.value) === oi) opt.classList.add('wrong');
-    });
-    if(selected && Number(selected.value) === item.answer) score++;
+const quizResult = document.getElementById('quiz-result');
+let quizDone = 0, quizRight = 0;
+/* 點選後立即顯示對錯與詳解，每題只計分一次 */
+function renderQuiz(){
+  quizDone = 0; quizRight = 0; quizDiv.innerHTML = '';
+  quizResult.textContent = `已作答 0／${QUIZ.length}`;
+  QUIZ.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = (item.tag ? `<span class="quiz-tag">${item.tag}</span>` : '') + `<div class="quiz-q">${item.q}</div>` +
+      item.options.map(o=>`<button type="button" class="quiz-opt">${o}</button>`).join('') +
+      '<div class="quiz-exp" role="status" hidden></div>';
+    const btns = [...card.querySelectorAll('.quiz-opt')];
+    btns.forEach((b,i)=>b.addEventListener('click', ()=>{
+      if(card.dataset.done) return;
+      card.dataset.done = '1';
+      const ok = i === item.answer;
+      btns.forEach(x=>x.disabled = true);
+      btns[item.answer].classList.add('correct');
+      if(!ok) b.classList.add('wrong');
+      quizDone++; if(ok) quizRight++;
+      const exp = card.querySelector('.quiz-exp');
+      exp.innerHTML = `<b>${ok ? '✓ 答對了' : '✗ 正解：' + item.options[item.answer]}</b><br>${item.ex}`;
+      exp.hidden = false;
+      quizResult.textContent = `已作答 ${quizDone}／${QUIZ.length}，答對 ${quizRight} 題`;
+    }));
+    quizDiv.appendChild(card);
   });
-  document.getElementById('quiz-result').textContent =
-    `你答對了 ${score} / ${QUIZ.length} 題`;
 }
+renderQuiz();
 </script>
 </body>
 </html>

@@ -222,6 +222,9 @@ td.wc{font-family:"Noto Serif TC",serif;font-weight:700;color:var(--pink-deep);f
 .quiz-btn:hover{transform:translateY(-2px);}
 
 footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:.85rem;letter-spacing:.05em;}
+.quiz-opt{width:100%;min-height:44px;text-align:left;font-family:inherit;line-height:1.6;background:transparent;color:var(--ink);}
+.quiz-opt:disabled{cursor:default;opacity:1;}
+.quiz-exp{margin-top:12px;padding:12px 16px;border-left:3px solid currentColor;background:rgba(0,0,0,.035);color:var(--ink);font-size:.95rem;line-height:1.85;}
 </style>
 </head>
 <body>
@@ -276,7 +279,7 @@ footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:
 <!-- ===================== PASSAGE 1a ===================== -->
 <div class="wrap" id="passage-1">
   <div class="section-title"><span class="num">壹</span><h2>課文與注釋</h2></div>
-  <p class="section-intro">全文依情節分為七段：陋室原貌、修葺後的清幽、家道中落、老嫗憶母、大母授笏、幸而不焚、項脊生曰的感慨，以及後人補記亡妻與枇杷樹。點選文中標色詞語可查看解釋。</p>
+  <p class="section-intro">全文依情節分為七段：陋室原貌、修葺後的清幽、家道中落、老嫗憶母、大母授笏、幸而不焚、項脊生曰的感慨，以及作者補記亡妻與枇杷樹。點選文中標色詞語可查看解釋。</p>
 
   <div class="passage">
     <div class="passage-head"><span class="ptitle">第一段（上）．陋室方丈，百年老屋</span></div>
@@ -374,7 +377,7 @@ footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:
   </div>
 
   <div class="passage" id="p7">
-    <div class="passage-head"><span class="ptitle">第七段．後人補記，亡妻與枇杷樹</span></div>
+    <div class="passage-head"><span class="ptitle">第七段．作者補記，亡妻與枇杷樹</span></div>
     <div class="passage-body">
       <div class="classical">
         余既為此志，後五年，吾妻來歸，時至軒中，從余問古事，或憑几學書。吾妻<span class="gloss" data-def="出嫁女子回娘家探望父母。">歸寧</span>，述諸小妹語曰：「聞姊家有閣子，且何謂閣子也？」其後六年，吾妻死，室壞不修。其後二年，余久臥病無聊，乃使人復葺南閣子，其<span class="gloss" data-def="格局、規制。">制</span>稍異於前。然自後余多在外，不常居。
@@ -385,7 +388,7 @@ footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:
         <span class="tlabel">白話翻譯</span>
         我寫完這篇志文之後，過了五年，我的妻子嫁了過來，她常常來到軒中，向我請教古書上的事情，有時也靠著小桌學習寫字。妻子回娘家探望時，轉述幾個小姑的話說：「聽說姊姊家裡有個小閣樓，那什麼叫做閣子呢？」又過了六年，我的妻子去世了，項脊軒因此損壞卻沒有再修理。再過了兩年，我長期臥病在床，百無聊賴，於是派人重新修整了南邊的閣樓，格局和以前略有不同。然而從那以後，我大多時間都在外奔波，很少再住在這裡了。
         <br><br>
-        庭院裡有一棵枇杷樹，是妻子去世那一年我親手栽種的，如今已經高高聳立，枝葉茂密得像傘蓋一樣了。
+        庭院裡有一棵枇杷樹，是我妻子去世那年親手種下的，如今已經高高聳立，枝葉茂密得像傘蓋一樣了。
       </div>
     </div>
   </div>
@@ -474,7 +477,7 @@ footer{text-align:center;padding:40px 20px 60px;color:var(--ink-soft);font-size:
   <p class="section-intro">十二題選擇題，涵蓋一字多義、古今異義、文意理解、修辭鑑賞、情感結構與文學常識，難度較高，答對後會立即顯示正確與否。</p>
 
   <div id="quiz"></div>
-  <button class="quiz-btn" onclick="gradeQuiz()">送出答案</button>
+  <button class="quiz-btn" onclick="renderQuiz();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">重新測驗</button>
   <div id="quiz-result"></div>
 </div>
 
@@ -644,109 +647,51 @@ classifyWrap.addEventListener('click', (e)=>{
 
 /* ---------- quiz ---------- */
 const QUIZ = [
-  {
-    tag:'一字多義',
-    q:'1.「大母過余曰」的「過」字意思為何？',
-    options:['經過','超過','探望、看視','責備、怪罪'],
-    answer:2
-  },
-  {
-    tag:'一字多義',
-    q:'2.「庭中始為籬，已為牆」的「已」字，意思最接近下列何者？',
-    options:['已經','後來、不久','停止','太、過於'],
-    answer:1
-  },
-  {
-    tag:'特殊用法',
-    q:'3.「某所，而母立於茲」的「而」字，用法與意義為何？',
-    options:['表示轉折，譯為「但是」','表示承接，可不譯','通「爾」，作代詞用，譯為「你的」','表示假設，譯為「如果」'],
-    answer:2
-  },
-  {
-    tag:'修辭鑑賞',
-    q:'4.「三五之夜，明月半牆，桂影斑駁，風移影動，珊珊可愛」一句，主要運用了下列何種寫作手法？',
-    options:['誇飾，極言月色之亮','白描，以簡潔文字勾勒清幽夜景，寓情於景','層遞，由遠而近描寫月色','設問，引發讀者好奇'],
-    answer:1
-  },
-  {
-    tag:'文意理解',
-    q:'5.「借書滿架，偃仰嘯歌，冥然兀坐，萬籟有聲；而庭階寂寂，小鳥時來啄食，人至不去」這段文字，最主要在表現什麼？',
-    options:['項脊軒藏書豐富，足供研究','作者少年時苦讀的艱辛','項脊軒環境清幽，作者讀書自得其樂之情','暗示作者即將離開項脊軒，依依不捨'],
-    answer:2
-  },
-  {
-    tag:'情感結構',
-    q:'6.「語未畢，余泣，嫗亦泣」，作者落淚的原因為何？',
-    options:['感傷老嫗年老體衰','因老嫗轉述亡母生前疼愛子女的往事而傷懷','因思念亡妻而落淚','因家道中落而感傷'],
-    answer:1
-  },
-  {
-    tag:'文意理解',
-    q:'7.「瞻顧遺跡，如在昨日，令人長號不自禁」，作者為何「長號不自禁」？',
-    options:['因見到項脊軒破敗荒涼','看見祖母當年留下的象笏，想起祖母的殷切期望而傷懷','因科舉落第，愧對家族期望','因懷念幼年與祖母共處的歡樂時光'],
-    answer:1
-  },
-  {
-    tag:'文學常識',
-    q:'8.「項脊軒」得名的由來，下列敘述何者正確？',
-    options:['因軒中遍植脊草而得名','因軒室狹小如人之脊背而得名','為紀念遠祖曾居於江蘇太倉項脊涇而取名','取自《詩經》典故，寓意讀書成材'],
-    answer:2
-  },
-  {
-    tag:'古今異義',
-    q:'9.「何竟日默默在此」的「竟日」，意思是？',
-    options:['畢竟一天','整天、一整天','究竟哪一天','竟然有一天'],
-    answer:1
-  },
-  {
-    tag:'主旨鑑賞',
-    q:'10. 文末補記「庭有枇杷樹，吾妻死之年所手植也，今已亭亭如蓋矣」，這段文字的作用，下列敘述最恰當的是？',
-    options:['單純描寫庭院景物，與主旨無關','以枇杷樹的茂盛成長，反襯歲月流逝、物是人非之悲，寄託對亡妻的深沉思念','說明作者晚年致力於園藝','暗示項脊軒即將被拆除改建'],
-    answer:1
-  },
-  {
-    tag:'篇章結構',
-    q:'11. 本文以「多可喜，亦多可悲」統攝全篇，下列何者屬於文中「可喜」之事？',
-    options:['諸父異爨，庭院隔閡','軒室修葺後，清幽宜居，讀書自得其樂','祖母持象笏，期望殷切','亡妻早逝，室壞不修'],
-    answer:1
-  },
-  {
-    tag:'修辭鑑賞',
-    q:'12.「東犬西吠，客逾庖而宴，雞棲於廳」三句，主要運用下列何種修辭手法，以呈現家族分裂後的混亂景象？',
-    options:['誇飾','對偶與白描，用瑣碎具體的生活細節側寫家道中落之亂','設問','層遞'],
-    answer:1
-  }
+  {"tag":"字義","q":"1. 「大母過余曰」的「過」是什麼意思？","options":["經過","探望","責備","超過"],"answer":1,"ex":"「過」在這裡是前來探望。祖母到項脊軒看作者，並和他說話。"},
+  {"tag":"字義","q":"2. 「庭中始為籬，已為牆」的「已」是什麼意思？","options":["已經完成","停止不做","太過分了","不久之後"],"answer":3,"ex":"「始」和「已」前後呼應：起初只用籬笆隔開，後來又砌成牆，表示家族越來越疏遠。"},
+  {"tag":"字義","q":"3. 「某所，而母立於茲」的「而」是什麼意思？","options":["你的","但是","而且","如果"],"answer":0,"ex":"老嫗對作者說：「這裡就是你母親站過的地方。」「而」通「爾」，是「你的」的意思。"},
+  {"tag":"文意","q":"4. 「三五之夜，明月半牆，桂影斑駁」描寫的是什麼景象？","options":["三五好友相聚，在庭院賞桂吟詩","雨後的黃昏時分，桂花落滿庭院","農曆十五的月夜，桂影映在牆上","天快要亮的時候，鳥群停在樹上"],"answer":2,"ex":"「三五」是十五。月光照著半面牆，桂樹的影子交錯，隨風輕輕搖動。"},
+  {"tag":"文意","q":"5. 「庭階寂寂，小鳥時來啄食，人至不去」主要表現什麼？","options":["鳥聲吵鬧，無法專心讀書","庭院荒廢，已經沒有人住","客人不斷，生活十分熱鬧","環境清幽，作者自得其樂"],"answer":3,"ex":"庭院安靜到小鳥見人也不飛走，襯托作者在軒中讀書的悠閒與滿足。"},
+  {"tag":"文意","q":"6. 老嫗話還沒說完，「余泣，嫗亦泣」。作者為什麼落淚？","options":["聽說老嫗即將離開他們家","聽到亡母生前關心子女的往事","想起妻子親手種下枇杷樹","得知叔伯們決定分家居住"],"answer":1,"ex":"老嫗說起母親隔著門詢問孩子「兒寒乎？欲食乎？」作者感受到母愛，因此落淚。"},
+  {"tag":"文意","q":"7. 作者看到遺跡而「長號不自禁」，最主要是想起什麼？","options":["妻子生前的歸寧往事","父親嚴格的管教方式","祖母生前的關愛與期望","叔伯分家的爭吵場面"],"answer":2,"ex":"祖母曾拿象笏勉勵他日後做官使用。作者看到舊物，感念祖母的期望而痛哭。"},
+  {"tag":"文學常識","q":"8. 「項脊軒」的名稱是怎麼來的？","options":["紀念祖先曾居住過的項脊涇","書房建在一座名叫項脊的山上","庭院中種滿一種叫項脊的草","取自《詩經》中描寫山的詩句"],"answer":0,"ex":"歸有光的遠祖曾住在江蘇太倉的項脊涇，所以用來為書房命名，表示不忘本。"},
+  {"tag":"古今異義","q":"9. 「何竟日默默在此」的「竟日」是什麼意思？","options":["究竟","整天","終於","改天"],"answer":1,"ex":"「竟」是從頭到尾，「竟日」就是一整天。祖母笑作者整天安靜地待在軒中。"},
+  {"tag":"文意","q":"10. 文末寫妻子去世那年種下的枇杷樹「今已亭亭如蓋矣」，用意是什麼？","options":["說明作者晚年喜歡種植果樹","表示枇杷豐收，家中境況好轉","暗示庭院不久之後要重新整修","樹長大而人已不在，寄託思念"],"answer":3,"ex":"樹木一年年長大，更顯出妻子離世已久。作者只寫樹，不直接說悲傷，情感反而更深。"},
+  {"tag":"結構","q":"11. 作者說在軒中「多可喜，亦多可悲」。下列哪一項屬於「可喜」？","options":["整修之後，在軒中安靜讀書","叔伯分家，庭中設門又築牆","老嫗說起亡母生前的往事","妻子過世，書房壞了也沒修"],"answer":0,"ex":"前文寫整修後的明亮、花木與讀書之樂，是「可喜」；分家、思念親人則是「可悲」。"},
+  {"tag":"文意","q":"12. 「東犬西吠，客逾庖而宴，雞棲於廳」呈現出家族的什麼情況？","options":["人丁興旺，各房感情很和睦","飼養家禽，家中收入有增加","分家之後，彼此隔閡又雜亂","鄰居常來，家裡的氣氛熱絡"],"answer":2,"ex":"東家的狗對西家吠叫，客人要穿過廚房去吃飯，雞在廳堂棲息，都是分家後失去秩序的景象。"}
 ];
 
 const quizDiv = document.getElementById('quiz');
-QUIZ.forEach((item, qi)=>{
-  const card = document.createElement('div');
-  card.className='quiz-card';
-  card.innerHTML = `<span class="quiz-tag">${item.tag}</span><div class="quiz-q">${item.q}</div>` +
-    item.options.map((opt,oi)=>`
-      <label class="quiz-opt" data-q="${qi}" data-o="${oi}">
-        <input type="radio" name="q${qi}" value="${oi}"> ${opt}
-      </label>
-    `).join('');
-  quizDiv.appendChild(card);
-});
-
-function gradeQuiz(){
-  let score = 0;
-  QUIZ.forEach((item, qi)=>{
-    const selected = document.querySelector(`input[name="q${qi}"]:checked`);
-    const opts = document.querySelectorAll(`.quiz-opt[data-q="${qi}"]`);
-    opts.forEach(opt=>{
-      opt.classList.remove('correct','wrong');
-      const oi = Number(opt.dataset.o);
-      if(oi === item.answer) opt.classList.add('correct');
-      else if(selected && Number(selected.value) === oi) opt.classList.add('wrong');
-    });
-    if(selected && Number(selected.value) === item.answer) score++;
+const quizResult = document.getElementById('quiz-result');
+let quizDone = 0, quizRight = 0;
+/* 點選後立即顯示對錯與詳解，每題只計分一次 */
+function renderQuiz(){
+  quizDone = 0; quizRight = 0; quizDiv.innerHTML = '';
+  quizResult.textContent = `已作答 0／${QUIZ.length}`;
+  QUIZ.forEach(item=>{
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = (item.tag ? `<span class="quiz-tag">${item.tag}</span>` : '') + `<div class="quiz-q">${item.q}</div>` +
+      item.options.map(o=>`<button type="button" class="quiz-opt">${o}</button>`).join('') +
+      '<div class="quiz-exp" role="status" hidden></div>';
+    const btns = [...card.querySelectorAll('.quiz-opt')];
+    btns.forEach((b,i)=>b.addEventListener('click', ()=>{
+      if(card.dataset.done) return;
+      card.dataset.done = '1';
+      const ok = i === item.answer;
+      btns.forEach(x=>x.disabled = true);
+      btns[item.answer].classList.add('correct');
+      if(!ok) b.classList.add('wrong');
+      quizDone++; if(ok) quizRight++;
+      const exp = card.querySelector('.quiz-exp');
+      exp.innerHTML = `<b>${ok ? '✓ 答對了' : '✗ 正解：' + item.options[item.answer]}</b><br>${item.ex}`;
+      exp.hidden = false;
+      quizResult.textContent = `已作答 ${quizDone}／${QUIZ.length}，答對 ${quizRight} 題`;
+    }));
+    quizDiv.appendChild(card);
   });
-  document.getElementById('quiz-result').textContent =
-    `你答對了 ${score} / ${QUIZ.length} 題`;
 }
+renderQuiz();
 </script>
 </body>
 </html>
