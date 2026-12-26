@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="賣柑者言互動講義：原文、注音、注釋、整段語譯、剝柑練習、反問句練習與測驗。">
+<title>賣柑者言｜互動國文講義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2ea;--card:#fffdfa;--ink:#292621;--muted:#6f675f;--line:#ded5c7;--seal:#ad4c3f;--success:#3f7457;--danger:#a8473e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;overflow-wrap:anywhere}
+button,textarea{font:inherit}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.hero{position:relative;overflow:hidden;text-align:center;padding:60px 20px 56px;border-bottom:1px solid var(--line)}
+.hero>*{position:relative;z-index:1}
+.hero .mark{position:absolute;z-index:0;top:-40px;right:-6px;font:900 240px/1.6 "Noto Serif TC","Songti TC",serif;color:var(--primary);opacity:.11;pointer-events:none}
+.eyebrow{color:var(--seal);font-size:12.5px;font-weight:700;letter-spacing:.48em;margin-bottom:10px}
+.hero h1{margin:0 0 8px;color:var(--ink);font-size:clamp(32px,5.6vw,50px);line-height:1.45;letter-spacing:.08em;font-weight:900}
+.byline{margin:0 0 16px;color:var(--muted);font-size:13.5px;letter-spacing:.15em}
+.lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:14.5px;line-height:1.95}
+.controls{position:sticky;top:0;z-index:50;display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;padding:10px 16px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.controls label{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;min-height:32px}
+.controls input{position:absolute;opacity:0;pointer-events:none}
+.switch{position:relative;width:38px;height:21px;border-radius:999px;background:#cfc6ba;transition:.2s}.switch::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;transition:.2s}
+.controls input:checked+.switch{background:var(--primary)}.controls input:checked+.switch::after{transform:translateX(17px)}
+.controls input:focus-visible+.switch{outline:2px solid var(--primary-dark);outline-offset:2px}
+#score{color:var(--seal);font-weight:700}
+main{max-width:940px;margin:auto;padding:30px 18px 100px}
+.section{margin-bottom:46px;scroll-margin-top:70px}
+.section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--primary);padding-bottom:8px;margin-bottom:18px}
+.section-label{color:var(--seal);font-size:11.5px;font-weight:700;letter-spacing:.16em;white-space:nowrap}
+.section h2{margin:0;font-size:22px;line-height:1.6;color:var(--ink)}
+.section-intro{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.context-card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--seal);border-radius:12px;padding:22px 26px}
+.context-card p{margin:0 0 10px;font-size:14.5px;line-height:1.9}.context-card p:last-child{margin-bottom:0}.context-card b{color:var(--seal)}
+.context-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px}
+.fact-card{display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px}
+.fact-card .big{font:900 23px/1.5 "Noto Serif TC","Songti TC",serif;color:var(--primary-dark)}.fact-card .small{font-size:12px;color:var(--muted);margin-top:6px}
+.quote-strip{margin-top:14px;padding:14px 18px;background:var(--soft);border-radius:10px;font:600 15px/1.9 "Noto Serif TC","Songti TC",serif;color:var(--primary-dark)}
+.route{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;padding:14px 0 0;margin:0;font-size:12px;color:var(--muted)}
+.route li{display:flex;align-items:baseline;gap:8px;position:relative}.route li:not(:last-child)::after{content:"→";position:absolute;right:-23px;color:var(--accent)}.route b{font-size:13px;color:var(--primary-dark)}
+.para-group{margin-bottom:26px}
+.para-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.para-no{flex:none;color:var(--seal);font-size:12px;font-weight:700;letter-spacing:.14em}
+.para-head h3{margin:0;font-size:17px;line-height:1.6;color:var(--primary-dark)}
+.passage{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+.seg-no{display:inline-block;min-width:2.6em;margin-right:8px;color:var(--seal);font-weight:800;letter-spacing:.02em}
+.passage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--soft);border-bottom:1px solid var(--line);border-radius:13px 13px 0 0}
+.passage-tag{font-size:13px;color:var(--primary-dark);font-weight:700;letter-spacing:.04em}
+.translation-btn{flex:none;min-height:36px;padding:5px 14px;border:1px solid var(--primary);border-radius:999px;background:var(--card);color:var(--primary-dark);font-size:12px;cursor:pointer}
+.translation-btn:hover{background:var(--primary);color:#fff}
+.passage-body{padding:22px 24px}
+.original{font:400 1.14rem/2.55 "Noto Serif TC","Songti TC",serif;color:var(--ink)}.original p{margin:0}
+.original rt{font:600 .48em/1 "Noto Sans TC",sans-serif;color:var(--seal)}
+body.hide-zhuyin rt{display:none}
+.annot{color:var(--seal);font-weight:700;border-bottom:1px dotted var(--seal);cursor:pointer}.annot::after{content:attr(data-n);font:700 .56em "Noto Sans TC",sans-serif;vertical-align:super;margin-left:1px}.annot.active{background:#f3ded7;border-radius:3px}.annot:focus-visible{outline:2px solid var(--primary-dark);outline-offset:2px}
+.translation{display:none;margin-top:16px;padding:14px 0 0 16px;border-left:3px solid var(--primary)}.passage.open .translation{display:block}
+.translation-label{color:var(--primary);font-size:11px;font-weight:800;letter-spacing:.16em;margin-bottom:8px}
+.translation p{margin:0;font-size:14px;line-height:2.05;color:var(--muted)}
+#glossTip{position:fixed;z-index:100;display:none;max-width:min(360px,calc(100vw - 24px));padding:12px 15px;border-radius:10px;background:#24211d;color:#fff;font-size:13px;line-height:1.75;box-shadow:0 12px 30px #0005}#glossTip.show{display:block}
+.path-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.path-step{display:flex;gap:12px;padding:18px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--primary);border-radius:12px}
+.path-index{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--primary-dark);font-size:12px;font-weight:800}
+.path-step b{font:700 16px "Noto Serif TC",serif;color:var(--primary-dark)}.path-step blockquote{margin:6px 0;font:600 14px/1.8 "Noto Serif TC",serif;color:var(--ink)}.path-step p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.trio article{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--tone,var(--primary));border-radius:14px;padding:20px 20px 18px;overflow:hidden}
+.trio-num{position:absolute;top:-6px;right:12px;font:900 64px/1 "Noto Serif TC","Songti TC",serif;color:var(--tone,var(--primary));opacity:.13;pointer-events:none}
+.trio-part{font-size:11.5px;color:var(--seal);letter-spacing:.12em;font-weight:700}
+.trio h3{margin:2px 0 14px;font-size:20px;color:var(--primary-dark)}
+.trio-label{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-bottom:8px}
+.vehicles{display:flex;flex-direction:column;gap:7px;margin:0 0 16px;padding:0;list-style:none}
+.vehicles li{padding:7px 12px;border-left:3px solid var(--tone,var(--primary));border-radius:0 8px 8px 0;background:var(--soft);background:color-mix(in srgb,var(--tone,var(--primary)) 11%,#fff);font:600 14px/1.75 "Noto Serif TC","Songti TC",serif;color:var(--ink)}
+.claim{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.claim p{margin:4px 0 0;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.claim .trio-label{margin:0;color:var(--tone,var(--primary));font-weight:700}
+.reading-trap{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;background:var(--soft);font-size:13px;color:var(--muted)}.reading-trap b{margin-right:8px;color:var(--seal)}
+.keyword-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.keyword-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.lexicon-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}.lexicon-index{font-size:11px;color:var(--seal)}.lexicon-top b{font:700 19px/1.6 "Noto Serif TC",serif;color:var(--ink)}.lexicon-top em{margin-left:auto;font-size:11px;color:var(--primary);font-style:normal}
+.keyword-meaning{font-size:13.5px;font-weight:600;line-height:1.85;margin:0 0 6px}.keyword-clue{font-size:12.5px;line-height:1.85;margin:0;color:var(--muted)}
+details summary{cursor:pointer;color:var(--primary);font-size:12px;min-height:28px}
+.word-more{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px}.word-more p{margin:8px 0 0;line-height:1.9;color:var(--muted)}
+.idiom-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.idiom-list article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.idiom-list .tag{display:block;font-size:11px;letter-spacing:.08em;color:var(--seal)}.idiom-list h4{font:700 19px/1.7 "Noto Serif TC",serif;margin:2px 0 6px;color:var(--ink)}.idiom-list p{margin:0;font-size:13.5px;line-height:1.85;color:var(--muted)}.idiom-list small{display:block;margin-top:6px;font-size:12px;color:var(--primary-dark);line-height:1.8}
+.study-category{display:block;font-size:11px;letter-spacing:.08em;color:var(--seal)}
+.culture{margin-top:24px}.culture h3{font:700 18px/1.75 "Noto Serif TC",serif;margin:2px 0 12px;color:var(--ink)}
+.name-compare{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px 0}
+.name-compare>div{text-align:center;padding:0 12px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line)}.name-compare>div:last-child{border:0}.name-compare span{font-size:11px;color:var(--seal)}.name-compare strong{font:700 18px/1.6 "Noto Serif TC",serif;color:var(--ink)}.name-compare small{font-size:12px;color:var(--muted);line-height:1.75}
+.short-knowledge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.short-knowledge>article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.short-knowledge h3{margin:2px 0 10px}
+.quick-list{margin:0}.quick-list>div{display:grid;grid-template-columns:128px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.quick-list>div:last-child{border:0}.quick-list dt{font-size:12.5px;font-weight:700;color:var(--ink)}.quick-list dd{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.sources{margin-top:16px;font-size:12px;color:var(--muted)}.sources ul{padding-left:20px;line-height:1.85}.sources a{color:var(--primary-dark)}
+/* 多選辨識 */
+.pick-round{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.pick-round h3{margin:0 0 4px;font-size:18px;color:var(--primary-dark)}.pick-round .prompt{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 14px/1.6 "Noto Serif TC",serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.chip[aria-pressed="true"]::before{content:"✔ ";color:var(--primary-dark)}
+.chip.ok{border-color:var(--success);background:#e3f1e8}.chip.bad{border-color:var(--danger);background:#f7e3df}.chip.miss{border-style:dashed;border-color:var(--danger)}
+.chip:disabled{cursor:default;color:var(--ink)}
+.round-actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.check-btn,.reset{min-height:44px;padding:8px 18px;border:1px solid var(--primary);border-radius:999px;background:var(--primary);color:#fff;font-size:13px;cursor:pointer}
+.reset{display:block;margin:10px auto 0;background:#fff;color:var(--primary-dark)}
+.round-result{font-size:13px;font-weight:700;color:var(--primary-dark)}
+.round-feedback{list-style:none;margin:12px 0 0;padding:0;font-size:12.5px;line-height:1.85;color:var(--muted)}.round-feedback li{padding:4px 0;border-top:1px dashed var(--line)}.round-feedback b{color:var(--ink)}.round-feedback .mk{display:inline-block;min-width:4.6em;font-weight:700}.round-feedback .mk.ok{color:var(--success)}.round-feedback .mk.bad{color:var(--danger)}
+/* 簡答自評 */
+.self-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.self-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.self-card .kicker{font-size:11px;color:var(--seal);letter-spacing:.1em;font-weight:700}.self-card .scene{margin:6px 0 10px;font-size:14px;line-height:1.85}
+.self-card label{font-size:12px;color:var(--muted)}
+.self-card textarea{width:100%;min-height:58px;margin-top:4px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px;resize:vertical}
+.self-card .reveal{margin-top:10px;align-self:flex-start;min-height:44px;padding:8px 16px;border:1px solid var(--primary);border-radius:999px;background:#fff;color:var(--primary-dark);font-size:13px;cursor:pointer}
+.self-card.shown .reveal{display:none}
+.self-answer{display:none;margin-top:10px;padding:12px 14px;border-left:3px solid var(--primary);background:var(--soft);border-radius:0 8px 8px 0}.self-card.shown .self-answer{display:block}
+.self-answer blockquote{margin:0 0 6px;font:700 15px/1.85 "Noto Serif TC",serif;color:var(--primary-dark)}.self-answer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.self-rate{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.self-rate button{min-height:44px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;cursor:pointer}.self-rate button.picked{border-color:var(--primary);background:var(--soft);font-weight:700}
+.self-tally{text-align:center;margin:14px 0 0;font:700 15px "Noto Serif TC",serif;color:var(--primary-dark);min-height:24px}
+/* 立場判斷 */
+.side-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.side-q{margin:0 0 10px;font:600 15px/1.85 "Noto Serif TC","Songti TC",serif;color:var(--ink)}.side-q span{display:inline-block;margin-right:8px;color:var(--seal);font:700 12px "Noto Sans TC",sans-serif}
+.side-btns{display:flex;gap:8px;flex-wrap:wrap}.side-btns button{flex:1 1 120px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:13.5px;cursor:pointer}
+.side-btns button:hover:not(:disabled){border-color:var(--primary)}.side-btns button:disabled{cursor:default}
+.side-btns button.correct{background:#e3f1e8;border-color:var(--success);color:#2f5a42;font-weight:700}.side-btns button.correct::before{content:"✔ "}
+.side-btns button.wrong{background:#f7e3df;border-color:var(--danger);color:#7f3a34}.side-btns button.wrong::before{content:"✘ "}
+.side-fb{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:var(--muted);min-height:0}.side-fb:empty{display:none}.side-fb b{margin-right:6px}
+.side-fb b.ok{color:var(--success)}.side-fb b.bad{color:var(--danger)}
+/* 測驗 */
+.quiz-card{padding:20px 22px;margin-bottom:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.quiz-q{font-weight:700;font-size:15px;margin-bottom:11px;line-height:1.85}.quiz-q>span{color:var(--seal);margin-right:7px}.quiz-q em{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:var(--primary);color:#fff;font-style:normal;font-size:10.5px;font-weight:600;vertical-align:2px}
+.quiz-options{display:grid;gap:8px}
+.quiz-options button{width:100%;min-height:44px;padding:10px 13px;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer;line-height:1.7}
+.quiz-options button:hover:not(:disabled){border-color:var(--primary);background:#fbfaf6}
+.quiz-options button.correct{background:#e3f1e8;border-color:var(--success);color:#2f5a42;font-weight:700}.quiz-options button.correct::after{content:"　✔ 正解"}
+.quiz-options button.wrong{background:#f7e3df;border-color:var(--danger);color:#7f3a34;text-decoration:line-through}.quiz-options button.wrong::after{content:"　✘ 你的選擇";text-decoration:none;display:inline-block}
+.quiz-options button:disabled{cursor:default}
+.quiz-explain{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--primary);background:var(--soft);font-size:13px;line-height:1.85}.quiz-explain.show{display:block}.quiz-explain b{color:var(--seal);margin-right:7px}
+.quiz-summary{text-align:center;color:var(--primary-dark);font:700 16px "Noto Serif TC",serif;min-height:28px;margin-top:16px}
+footer{text-align:center;padding:30px 20px 80px;color:var(--muted);font-size:11.5px;line-height:1.9}footer a{color:var(--primary-dark)}
+button:focus-visible{outline:2px solid var(--primary-dark);outline-offset:2px}
+@media(max-width:720px){
+ main{padding:26px 14px 70px}.hero{padding:46px 18px 30px}.hero .mark{font-size:150px;top:-30px}.hero .lead{font-size:13.5px}
+ .controls{gap:10px 16px;padding:8px 12px}.section h2{font-size:20px}
+ .context-grid,.path-list,.trio,.trio.duo,.keyword-grid,.idiom-list,.short-knowledge,.self-grid,.side-grid{grid-template-columns:1fr}
+ .context-card{padding:18px 18px}.context-card p{font-size:14px}
+ .route{gap:10px 26px}.route li:not(:last-child)::after{right:-18px}
+ .passage-head{flex-wrap:wrap;padding:12px 15px}.passage-body{padding:18px 16px}.original{font-size:1.06rem;line-height:2.5}
+ .name-compare{grid-template-columns:1fr 1fr;padding:0}.name-compare>div{padding:14px 10px}.name-compare>div:nth-child(2){border-right:0}.name-compare>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .quick-list>div{grid-template-columns:1fr;gap:2px}
+ .quiz-card,.pick-round{padding:18px 16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* 配對、分類、排序、填格共用 */
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tray{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px;min-height:44px}
+.tok{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:600 15px/1.6 "Noto Serif TC","Songti TC",serif;cursor:pointer}
+.tok:hover:not(:disabled){border-color:var(--primary)}
+.tok.sel{border-color:var(--primary);background:var(--soft);box-shadow:inset 0 0 0 1px var(--primary)}
+.slots{display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 12px;text-align:left;border:1px dashed var(--primary);border-radius:10px;background:#fff;color:var(--ink);font-size:14px;line-height:1.7;cursor:pointer}
+.slot .put{justify-self:end;min-width:100px;padding:5px 8px;border-radius:7px;background:var(--soft);color:var(--muted);text-align:center;font-size:13px}
+.slot.done{border-style:solid;border-color:var(--success);cursor:default}
+.slot.done .put{background:#e3f1e8;color:#2f5a42;font:700 15px/1.6 "Noto Serif TC","Songti TC",serif}
+.game-fb{margin:14px 0 0;min-height:26px;font-size:14px;line-height:1.85;color:var(--ink)}
+.game-fb b.ok{color:var(--success)}.game-fb b.bad{color:var(--danger)}
+.side-btns.three button{flex:1 1 150px}
+@media(max-width:720px){.game{padding:16px 14px}.slot{grid-template-columns:minmax(0,1fr) 96px;gap:8px}.slot .put{min-width:88px}}
+
+
+body.gan{--primary:#b0581c;--primary-dark:#6e3712;--soft:#faecdd;--accent:#7c8a45;--paper:#faf5ea}
+body.gan .hero{background:radial-gradient(circle at 86% 14%,#f8d9ab 0%,transparent 40%),linear-gradient(170deg,#fdf9ef 10%,#fbeeda 62%,#f3d9b6 100%)}
+body.gan .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 32 Q200 10 420 28 T820 24 T1200 30 V44 H0Z' fill='%237c8a45' opacity='.2'/%3E%3Cpath d='M0 38 Q260 22 520 36 T1200 36 V44 H0Z' fill='%23b0581c' opacity='.16'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+.peel{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:center}
+.peel svg{width:100%;max-width:270px;display:block;margin:auto}
+.wedge{cursor:pointer;fill:#eda652;stroke:#fdf3e2;stroke-width:4;transition:fill .25s}
+.wedge:hover{fill:#e4943a}.wedge.now{fill:#cf6d20}.wedge.out{fill:#f3c98a;cursor:default}.wedge.in{fill:#b9ad9d;cursor:default}
+.wedge:focus-visible{outline:none;stroke:#6e3712}
+.wedge-t{font:700 15px "Noto Sans TC","PingFang TC",sans-serif;fill:#4a2409;pointer-events:none;text-anchor:middle}
+.peel-line{margin:0 0 4px;font:700 18px/1.8 "Noto Serif TC","Songti TC",serif;color:var(--ink);min-height:64px}
+.peel-no{font-size:12.5px;color:var(--seal);font-weight:700}
+.peel .side-btns button{flex:1 1 110px}
+.sub-title{margin:28px 0 12px;font-size:18px;color:var(--primary-dark)}
+@media(max-width:720px){.peel{grid-template-columns:1fr;gap:14px}.peel svg{max-width:230px}.peel-line{font-size:17px;min-height:0}}
+.quiz-q em{border-radius:0;background:none;color:var(--muted);padding:0;font-size:11.5px}
+.annot::after{content:"\2060" attr(data-n)}
+.rhet{margin-top:14px}.rhet .quick-list>div{grid-template-columns:92px 1fr}.rhet .quick-list dt{font-size:14px;color:var(--primary-dark)}.rhet .quick-list dd{font-size:13.5px;color:var(--ink)}.rhet dd small{display:block;color:var(--muted);font-size:12.5px}
+@media(max-width:720px){.rhet .quick-list>div{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body class="gan">
+<header class="hero"><div class="mark" aria-hidden="true">柑</div><div class="eyebrow">互動國文講義</div><h1>賣柑者言</h1><div class="byline">明．劉基．《誠意伯文集》</div><p class="lead">一顆金黃漂亮的柑子，切開來卻像破棉絮。作者生氣地責怪賣柑人騙人，賣柑人卻笑著反問：世上騙人的，難道只有我嗎？小小一顆柑子，照出了滿朝虛有其表的官員。</p></header>
+<div class="controls">
+  <label><input id="toggleZhuyin" type="checkbox" checked><span class="switch"></span>顯示注音</label>
+  <label><input id="toggleTrans" type="checkbox"><span class="switch"></span>全文顯示語譯</label>
+  <span>測驗已作答 <span id="answered">0</span> / <span id="total">10</span>　正確 <span id="score">0</span> 題</span>
+</div>
+<main>
+  <section class="section" id="context">
+    <div class="section-head"><span class="section-label">01 · CONTEXT</span><h2>柑子背後的時代</h2></div>
+    <div class="context-grid"><div class="context-card"><p><b>劉基</b>，字伯溫，元末明初人。他在元朝做過官，為人剛直，看不慣官場腐敗，最後辭官回鄉寫書，後來輔佐<b>朱元璋</b>建立明朝。</p><p>這篇文章反映的是<b>元朝末年</b>：盜賊四起，百姓困苦，官員卻只顧著享受。劉基不直接開罵，而是寫了一個買柑子的故事。</p><p>「金玉其外，敗絮其中」就出自這裡，到今天還常常用到。</p><div class="quote-strip">「又何往而不金玉其外，敗絮其中也哉！」</div></div>
+    <div class="fact-card"><div class="big">柑子 → 官員 → 世道</div><div class="small">全文主旨：諷刺當權者外表威風，實際上沒有治國的能力</div></div></div>
+    <ol class="route" aria-label="文章閱讀路徑"><li><b>買柑</b><span>敗絮其中</span></li><li><b>質問</b><span>為欺也</span></li><li><b>反擊</b><span>獨我也乎</span></li><li><b>沉思</b><span>託柑以諷</span></li></ol>
+  </section>
+  <section class="section" id="text">
+    <div class="section-head"><span class="section-label">02 · TEXT</span><h2>一顆柑子引起的對話</h2></div>
+    <p class="section-intro">依照故事分成三段；每一小段都可以展開完整的白話語譯。</p>
+  <div class="para-group"><div class="para-head"><span class="para-no">第一段</span><h3>一顆騙人的柑子</h3></div>
+  <article class="passage" id="passage-1">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">1-1</span>剖開來，像破棉絮</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p><span class="annot" data-note="杭：今浙江杭州。">杭</span>有賣果者，善藏柑，<span class="annot" data-note="涉：經過、經歷。">涉</span>寒暑不<span class="annot" data-note="潰：腐爛。">潰</span>。出之<span class="annot" data-note="燁然：光彩鮮明的樣子。燁，音ㄧㄝˋ。"><ruby>燁<rt>ㄧㄝˋ</rt></ruby>然</span>，玉質而金色。置於市，<span class="annot" data-note="賈：通「價」，價格。音ㄐㄧㄚˋ。"><ruby>賈<rt>ㄐㄧㄚˋ</rt></ruby></span>十倍，人爭<span class="annot" data-note="鬻：音ㄩˋ，通常指賣，這裡指買。"><ruby>鬻<rt>ㄩˋ</rt></ruby></span>之。予<span class="annot" data-note="貿：買。">貿</span>得其一，<span class="annot" data-note="剖：切開。">剖</span>之，如有煙撲口鼻，視其中，則乾<span class="annot" data-note="若：像。">若</span>敗<span class="annot" data-note="絮：棉絮。敗絮就是破爛的棉花。">絮</span>。</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>杭州有個賣水果的人，很會貯藏柑子，經過一整年的寒暑也不腐爛。拿出來的時候光彩鮮明，質地像玉，顏色像黃金。擺到市場上，價格高出十倍，人們還是搶著買。我買了一顆，切開它，好像有一股煙撲向口鼻，看看裡面，乾枯得像破爛的棉絮。</p></div>
+    </div>
+  </article>
+  <article class="passage" id="passage-2">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">1-2</span>你這不是騙人嗎？</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p>予<span class="annot" data-note="怪：對……感到奇怪。">怪</span>而問之曰：「<span class="annot" data-note="若：你。">若</span>所<span class="annot" data-note="市：賣。當動詞用。">市</span>於人者，將以實<span class="annot" data-note="籩豆：古代祭祀、宴客時盛食物的器具，竹製的叫籩，木製的叫豆。籩，音ㄅㄧㄢ。"><ruby>籩<rt>ㄅㄧㄢ</rt></ruby>豆</span>、奉祭祀、供賓客乎？將<span class="annot" data-note="衒：通「炫」，炫耀。音ㄒㄩㄢˋ。"><ruby>衒<rt>ㄒㄩㄢˋ</rt></ruby></span>外以惑愚<span class="annot" data-note="瞽：瞎眼的人。音ㄍㄨˇ。"><ruby>瞽<rt>ㄍㄨˇ</rt></ruby></span>乎？<span class="annot" data-note="甚矣哉，為欺也：倒裝句，就是「為欺也，甚矣哉」，你騙人騙得太過分了。">甚矣哉，為欺也</span>！」</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>我覺得奇怪，就問他說：「你賣給別人的柑子，是要讓人裝在祭器裡，用來祭祀、招待賓客的呢？還是要炫耀漂亮的外表，去迷惑傻子和瞎子呢？你這樣騙人，實在太過分了！」</p></div>
+    </div>
+  </article>
+  </div>
+  <div class="para-group"><div class="para-head"><span class="para-no">第二段</span><h3>賣柑人的反擊</h3></div>
+  <article class="passage" id="passage-3">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">2-1</span>騙人的，只有我嗎？</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p>賣者笑曰：「吾<span class="annot" data-note="業：從事。當動詞用。">業</span>是有年矣。吾<span class="annot" data-note="賴：依靠。">賴</span>是以<span class="annot" data-note="食：餵養、養活。音ㄙˋ。"><ruby>食<rt>ㄙˋ</rt></ruby></span>吾<span class="annot" data-note="軀：身體。食吾軀就是養活自己。">軀</span>。吾售之，人取之，未聞有言，而獨<span class="annot" data-note="不足：不滿意。">不足</span>於<span class="annot" data-note="子：您，對人的敬稱。">子</span>乎？世之為欺者，不<span class="annot" data-note="寡：少。">寡</span>矣，而獨我也乎？<span class="annot" data-note="吾子：您，比「子」更親近客氣的稱呼。">吾子</span><span class="annot" data-note="未之思：倒裝句，就是「未思之」，沒有想過這件事。">未之思</span>也。</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>賣柑的人笑著說：「我做這一行已經很多年了，靠它來養活自己。我賣柑子，別人買柑子，從來沒聽過有人說什麼，偏偏就只有您不滿意嗎？世上騙人的人不少，難道只有我一個嗎？您沒有好好想過這件事啊。</p></div>
+    </div>
+  </article>
+  <article class="passage" id="passage-4">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">2-2</span>看起來很威風的將軍和大臣</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p>今夫佩<span class="annot" data-note="虎符：古代調動軍隊的憑證，做成虎形。佩虎符的是武將。">虎符</span>、坐<span class="annot" data-note="皋比：虎皮，指鋪著虎皮的將帥座席。音ㄍㄠ ㄆㄧˊ。"><ruby>皋<rt>ㄍㄠ</rt></ruby><ruby>比<rt>ㄆㄧˊ</rt></ruby></span>者，<span class="annot" data-note="洸洸：威武的樣子。音ㄍㄨㄤ。"><ruby>洸<rt>ㄍㄨㄤ</rt></ruby><ruby>洸<rt>ㄍㄨㄤ</rt></ruby></span>乎<span class="annot" data-note="干城：盾牌和城牆，比喻保衛國家的人。干，盾牌。">干城</span>之具也，果能授<span class="annot" data-note="孫、吳：孫武和吳起，古代著名的兵法家。">孫、吳</span>之<span class="annot" data-note="略：謀略。">略</span>耶？<span class="annot" data-note="峨：高。這裡當動詞，高高戴著。">峨</span>大冠、拖長<span class="annot" data-note="紳：古代士大夫束在腰間、一頭垂下的大帶子。">紳</span>者，<span class="annot" data-note="昂昂：氣度不凡的樣子。">昂昂</span>乎<span class="annot" data-note="廟堂：朝廷。">廟堂</span>之器也，果能建<span class="annot" data-note="伊、皋：伊尹和皋陶，古代的賢臣。皋陶，音ㄍㄠ ㄧㄠˊ。">伊、<ruby>皋<rt>ㄍㄠ</rt></ruby></span>之業耶？</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>現在那些佩帶虎符、坐在虎皮座席上的人，威風凜凜，像是保衛國家的人才，他們真的能拿出孫武、吳起那樣的謀略嗎？那些戴著高帽子、拖著長腰帶的人，氣度不凡，像是朝廷的棟梁，他們真的能建立伊尹、皋陶那樣的功業嗎？</p></div>
+    </div>
+  </article>
+  <article class="passage" id="passage-5">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">2-3</span>五個「不知」</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p>盜起而不知<span class="annot" data-note="御：通「禦」，抵禦。">御</span>，民<span class="annot" data-note="困：生活困苦。">困</span>而不知救，吏<span class="annot" data-note="奸：狡詐、做壞事。">奸</span>而不知禁，法<span class="annot" data-note="斁：敗壞。音ㄉㄨˋ。"><ruby>斁<rt>ㄉㄨˋ</rt></ruby></span>而不知<span class="annot" data-note="理：整頓、治理。">理</span>，<span class="annot" data-note="坐：白白地、平白無故地，不是「坐下」。">坐</span><span class="annot" data-note="糜：耗費、浪費。音ㄇㄧˊ。"><ruby>糜<rt>ㄇㄧˊ</rt></ruby></span><span class="annot" data-note="廩粟：公家糧倉裡的米糧，指官員的俸祿。廩，音ㄌㄧㄣˇ。"><ruby>廩<rt>ㄌㄧㄣˇ</rt></ruby>粟</span>而不知恥。</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>盜賊四起，他們不知道抵禦；百姓困苦，他們不知道救助；官吏為非作歹，他們不知道禁止；法紀敗壞，他們不知道整頓；白白浪費公家的米糧，卻不知道羞恥。</p></div>
+    </div>
+  </article>
+  <article class="passage" id="passage-6">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">2-4</span>金玉其外，敗絮其中</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p>觀其坐高堂，騎大馬，醉<span class="annot" data-note="醇醴：味道濃厚的美酒。醴，音ㄌㄧˇ。">醇<ruby>醴<rt>ㄌㄧˇ</rt></ruby></span>而<span class="annot" data-note="飫：飽食。音ㄩˋ。"><ruby>飫<rt>ㄩˋ</rt></ruby></span><span class="annot" data-note="肥鮮：肥美新鮮的魚肉。">肥鮮</span>者，<span class="annot" data-note="孰：誰、哪一個。">孰</span>不<span class="annot" data-note="巍巍：高大的樣子。音ㄨㄟˊ。"><ruby>巍<rt>ㄨㄟˊ</rt></ruby>巍</span>乎可畏，<span class="annot" data-note="赫赫：顯耀盛大的樣子。">赫赫</span>乎可<span class="annot" data-note="象：效法。">象</span>也？又<span class="annot" data-note="何往而不：到哪裡不是這樣呢，也就是「處處都是」。">何往而不</span>金玉其外，敗絮其中也哉！今子<span class="annot" data-note="是之不察：倒裝句，就是「不察是」，不去看清這些事。「之」是倒裝的記號，不用翻譯。">是之不察</span>，而以察吾柑！」</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>看看那些坐在高大廳堂上、騎著駿馬、喝足美酒、吃飽魚肉的人，哪一個不是高高在上，令人敬畏，顯赫得值得效法呢？可是他們又有哪一個不是外表像金玉，裡面像破棉絮呢！現在您不去看清這些事，卻只來檢查我的柑子！」</p></div>
+    </div>
+  </article>
+  </div>
+  <div class="para-group"><div class="para-head"><span class="para-no">第三段</span><h3>我說不出話來</h3></div>
+  <article class="passage" id="passage-7">
+    <div class="passage-head"><span class="passage-tag"><span class="seg-no">3-1</span>他是在藉柑子諷刺嗎？</span><button class="translation-btn" type="button" aria-expanded="false">看整段語譯</button></div>
+    <div class="passage-body">
+      <div class="original"><p>予<span class="annot" data-note="默然：沉默不說話的樣子。">默然</span>無以應。退而思其言，<span class="annot" data-note="類：像。">類</span><span class="annot" data-note="東方生：東方朔，漢武帝時的臣子，說話詼諧，善於諷諫。">東方生</span><span class="annot" data-note="滑稽：言語詼諧、機智善辯。">滑稽</span>之流。<span class="annot" data-note="豈：難道、莫非，表示推測。">豈</span>其<span class="annot" data-note="忿世嫉邪：痛恨不合理的世道和邪惡的事。">忿世嫉邪</span>者耶？而<span class="annot" data-note="託：假借。">託</span>於柑以<span class="annot" data-note="諷：用含蓄的話來批評、勸告。">諷</span>耶？</p></div>
+      <div class="translation" aria-label="整段白話語譯"><div class="translation-label">整段白話</div><p>我沉默著，沒有話可以回答。回去以後想想他的話，覺得他像是東方朔那一類詼諧又機智的人物。他莫非是個痛恨世間邪惡的人嗎？是藉著柑子來諷刺嗎？</p></div>
+    </div>
+  </article>
+  </div>
+  </section>
+  <section class="section" id="reading">
+    <div class="section-head"><span class="section-label">03 · READING</span><h2>柑子照出了誰</h2></div>
+    <p class="section-intro">同樣的「外表和裡面」，在文中出現了三次。五個「不知」原本是一起批評，這裡依照職責分給武將和文臣。</p>
+    <div class="trio">
+ <article style="--tone:#b0581c"><span class="trio-num" aria-hidden="true">柑</span><span class="trio-part">第一層</span><h3>柑子</h3><div class="trio-label">外表</div><ul class="vehicles"><li>出之燁然</li><li>玉質而金色</li></ul><div class="trio-label">裡面</div><ul class="vehicles"><li>乾若敗絮</li></ul><div class="claim"><div class="trio-label">讀到什麼</div><p>花了大錢，買到一顆不能吃的柑子。</p></div></article>
+ <article style="--tone:#7c5a3a"><span class="trio-num" aria-hidden="true">武</span><span class="trio-part">第二層</span><h3>武將</h3><div class="trio-label">外表</div><ul class="vehicles"><li>佩虎符、坐皋比</li><li>洸洸乎干城之具</li></ul><div class="trio-label">裡面</div><ul class="vehicles"><li>盜起而不知御</li></ul><div class="claim"><div class="trio-label">讀到什麼</div><p>樣子很威武，盜賊來了卻不會打仗。</p></div></article>
+ <article style="--tone:#66733a"><span class="trio-num" aria-hidden="true">文</span><span class="trio-part">第三層</span><h3>文臣</h3><div class="trio-label">外表</div><ul class="vehicles"><li>峨大冠、拖長紳</li><li>昂昂乎廟堂之器</li></ul><div class="trio-label">裡面</div><ul class="vehicles"><li>民困而不知救</li><li>法斁而不知理</li></ul><div class="claim"><div class="trio-label">讀到什麼</div><p>穿戴很體面，百姓受苦卻不會處理。</p></div></article>
+</div>
+<p class="reading-trap"><b>想一想</b>賣柑人說得有道理，他賣爛柑子就沒有錯嗎？他的話點出更大的問題，但「別人也騙人」並不能讓自己的欺騙變成對的。作者真正想批評的是官員，賣柑人只是替他說話的角色。</p>
+  </section>
+  <section class="section" id="words">
+    <div class="section-head"><span class="section-label">04 · WORDS</span><h2>字詞整理</h2></div>
+    <div class="keyword-grid">
+  <article class="keyword-card"><div class="lexicon-top"><span class="lexicon-index">01</span><b>若</b><em>一字多義</em></div>
+    <p class="keyword-meaning">乾若敗絮＝像；若所市於人者＝你。</p><p class="keyword-clue">後面接比喻的東西，多半是「像」；用來稱呼對方，就是「你」。</p>
+    <details class="word-more"><summary>看例句與辨別線索</summary><p>「若」還有「如果」的意思，例如「若非親眼看見，我不會相信」。同一個字，要看它在句子裡的位置。</p></details></article>
+  <article class="keyword-card"><div class="lexicon-top"><span class="lexicon-index">02</span><b>食</b><em>讀音與詞義</em></div>
+    <p class="keyword-meaning">食吾軀＝養活自己，讀ㄙˋ。</p><p class="keyword-clue">自己吃，讀ㄕˊ；拿食物給別人吃、養活，讀ㄙˋ。</p>
+    <details class="word-more"><summary>看例句與辨別線索</summary><p>「簞食瓢飲」的食是名詞「飯」，傳統也讀ㄙˋ；「食不下嚥」的食是「吃」，讀ㄕˊ。</p></details></article>
+  <article class="keyword-card"><div class="lexicon-top"><span class="lexicon-index">03</span><b>賈／衒／御</b><em>通假字</em></div>
+    <p class="keyword-meaning">賈＝價；衒＝炫；御＝禦。</p><p class="keyword-clue">把通假的字換回去，句子就通了。</p>
+    <details class="word-more"><summary>看例句與辨別線索</summary><p>賈十倍，就是價格十倍；衒外，就是炫耀外表；不知御，就是不知道抵禦。</p></details></article>
+  <article class="keyword-card"><div class="lexicon-top"><span class="lexicon-index">04</span><b>業／市</b><em>詞性活用</em></div>
+    <p class="keyword-meaning">業是有年＝從事這一行；市於人＝賣給人。</p><p class="keyword-clue">業、市本來是名詞，這裡當動詞用。</p>
+    <details class="word-more"><summary>看例句與辨別線索</summary><p>「置於市」的市是名詞「市場」，「所市於人」的市是動詞「賣」，同一篇裡就有兩種用法。</p></details></article>
+  <article class="keyword-card"><div class="lexicon-top"><span class="lexicon-index">05</span><b>未之思／是之不察</b><em>倒裝</em></div>
+    <p class="keyword-meaning">未思之；不察是。</p><p class="keyword-clue">「未之思」：否定句裡，代詞「之」移到動詞前。「是之不察」：受詞「是」移到最前面，「之」只是倒裝的記號，不用翻譯。</p>
+    <details class="word-more"><summary>看例句與辨別線索</summary><p>和「未之思」同類：「時不我與」就是「時不與我」，「未之有也」就是「未有之也」。和「是之不察」同類：「何陋之有」就是「有何陋」，「之」也不用翻譯。</p></details></article>
+  <article class="keyword-card"><div class="lexicon-top"><span class="lexicon-index">06</span><b>孰不、何往而不</b><em>反問</em></div>
+    <p class="keyword-meaning">每一個都是；到處都是。</p><p class="keyword-clue">反問加上否定，等於強烈的肯定。</p>
+    <details class="word-more"><summary>看例句與辨別線索</summary><p>「孰不巍巍乎可畏」不是在問是誰，而是說「每一個看起來都令人敬畏」。</p></details></article>
+    </div>
+    <article class="keyword-card rhet"><div class="lexicon-top"><b>修辭與寫法</b></div><dl class="quick-list"><div><dt>譬喻</dt><dd class="serif">「乾若敗絮」<small>用破棉絮比喻乾枯的柑肉。</small></dd></div><div><dt>排比</dt><dd class="serif">「盜起而不知御，民困而不知救，吏奸而不知禁，法斁而不知理，坐糜廩粟而不知恥」<small>句子結構相同，一句接一句，指責就更有力量。</small></dd></div><div><dt>反問</dt><dd class="serif">「孰不巍巍乎可畏，赫赫乎可象也？」<small>不是真的在問，意思是每一個看起來都很威風。</small></dd></div></dl></article>
+  </section>
+  <section class="section" id="knowledge">
+    <div class="section-head"><span class="section-label">05 · KNOWLEDGE</span><h2>成語與國學補充</h2></div>
+    <p class="section-intro">四個和「表裡不一」有關的詞語，再認識劉基和寓言。</p>
+    <div class="idiom-list"><article><span class="tag">本文出處</span><h4>金玉其外，敗絮其中</h4><p>外表華美，裡面卻很糟。</p><small>出自本文，用來批評虛有其表的人或物。</small><details class="word-more"><summary>看例句</summary><p>這棟大樓外觀豪華，牆壁卻一直漏水，真是金玉其外，敗絮其中。</p></details></article>
+<article><span class="tag">意思相近</span><h4>虛有其表</h4><p>只有好看的外表，沒有實際的內容或能力。</p><small>可以形容文中的武將和文臣。</small><details class="word-more"><summary>看例句</summary><p>這支手錶虛有其表，戴不到一個星期就停了。</p></details></article>
+<article><span class="tag">官員的問題</span><h4>尸位素餐</h4><p>占著職位、領著薪水，卻不做事。</p><small>可對照：坐糜廩粟而不知恥。</small><details class="word-more"><summary>看例句</summary><p>他批評那些尸位素餐的官員，整年沒有提出任何建設。</p></details></article>
+<article><span class="tag">賣柑人的心情</span><h4>憤世嫉俗</h4><p>對社會的不合理感到憤怒、厭惡。</p><small>和文中的「忿世嫉邪」意思相近。</small><details class="word-more"><summary>看例句</summary><p>他寫的文章憤世嫉俗，字字都在批評不公平的制度。</p></details></article></div>
+    <div class="culture"><span class="study-category">國學速記</span><h3>認識劉基</h3>
+ <div class="name-compare"><div><span>字</span><strong>伯溫</strong><small>民間故事常說的「劉伯溫」就是他</small></div><div><span>時代</span><strong>元末明初</strong><small>先在元朝做官，看不慣官場腐敗而離開</small></div><div><span>功業</span><strong>輔佐朱元璋</strong><small>幫助他建立明朝</small></div><div><span>寓言集</span><strong>《郁離子》</strong><small>用一則一則小故事談治國與做人</small></div></div>
+ <div class="short-knowledge"><article><span class="study-category">文學常識</span><h3>寓言</h3><dl class="quick-list"><div><dt>是什麼</dt><dd>借一個故事說道理，話說的是這件事，意思在另一件事</dd></div><div><dt>本文</dt><dd>說的是柑子，批評的是虛有其表的官員</dd></div><div><dt>其他例子</dt><dd>《孟子》的揠苗助長、《韓非子》的守株待兔、《戰國策》的狐假虎威</dd></div></dl></article>
+ <article><span class="study-category">比一比</span><h3>直接罵，還是借人說</h3><dl class="quick-list"><div><dt>直接罵</dt><dd>說話的是作者，火力集中在自己身上，也容易變成說教</dd></div><div><dt>借人說</dt><dd>說話的是賣柑人，讀者先聽故事，再自己發現諷刺</dd></div><div><dt>結尾</dt><dd>作者只問「託於柑以諷耶」，不把答案說死</dd></div></dl></article></div></div>
+    <details class="sources"><summary>詞義與國學補充依據</summary><ul><li><a href="https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/recommended-passages/KS3_22.pdf" target="_blank" rel="noreferrer">香港教育局《文言經典建議篇章》〈賣柑者言〉（原文、注釋、背景）</a></li><li><a href="https://zh.wikisource.org/wiki/賣柑者言" target="_blank" rel="noreferrer">維基文庫〈賣柑者言〉（原文互核）</a></li><li><a href="https://www.moedict.tw/" target="_blank" rel="noreferrer">教育部辭典資料（萌典；讀音與成語）</a></li></ul></details>
+  </section>
+  <section class="section" id="practice">
+    <div class="section-head"><span class="section-label">06 · PRACTICE</span><h2>剝開這顆柑子</h2></div>
+    <p class="section-intro">八瓣柑子，八個句子。每一句寫的是外表，還是內裡？</p>
+    <div class="game" id="peelGame"><div class="peel"><svg viewBox="0 0 280 280" aria-label="一顆切開的柑子，共八瓣"><circle cx="140" cy="140" r="130" fill="#d97f2c"/><circle cx="140" cy="140" r="120" fill="#fdf3e2"/><path class="wedge" data-i="0" tabindex="0" role="button" aria-label="第1瓣" d="M140.7 120.0L143.9 28.1A112 112 0 0 1 216.4 58.1L153.6 125.4Z"/><text class="wedge-t" data-t="0" x="168.3" y="76.6">1</text><path class="wedge" data-i="1" tabindex="0" role="button" aria-label="第2瓣" d="M154.6 126.4L221.9 63.6A112 112 0 0 1 251.9 136.1L160.0 139.3Z"/><text class="wedge-t" data-t="1" x="208.4" y="116.7">2</text><path class="wedge" data-i="2" tabindex="0" role="button" aria-label="第3瓣" d="M160.0 140.7L251.9 143.9A112 112 0 0 1 221.9 216.4L154.6 153.6Z"/><text class="wedge-t" data-t="2" x="208.4" y="173.3">3</text><path class="wedge" data-i="3" tabindex="0" role="button" aria-label="第4瓣" d="M153.6 154.6L216.4 221.9A112 112 0 0 1 143.9 251.9L140.7 160.0Z"/><text class="wedge-t" data-t="3" x="168.3" y="213.4">4</text><path class="wedge" data-i="4" tabindex="0" role="button" aria-label="第5瓣" d="M139.3 160.0L136.1 251.9A112 112 0 0 1 63.6 221.9L126.4 154.6Z"/><text class="wedge-t" data-t="4" x="111.7" y="213.4">5</text><path class="wedge" data-i="5" tabindex="0" role="button" aria-label="第6瓣" d="M125.4 153.6L58.1 216.4A112 112 0 0 1 28.1 143.9L120.0 140.7Z"/><text class="wedge-t" data-t="5" x="71.6" y="173.3">6</text><path class="wedge" data-i="6" tabindex="0" role="button" aria-label="第7瓣" d="M120.0 139.3L28.1 136.1A112 112 0 0 1 58.1 63.6L125.4 126.4Z"/><text class="wedge-t" data-t="6" x="71.6" y="116.7">7</text><path class="wedge" data-i="7" tabindex="0" role="button" aria-label="第8瓣" d="M126.4 125.4L63.6 58.1A112 112 0 0 1 136.1 28.1L139.3 120.0Z"/><text class="wedge-t" data-t="7" x="111.7" y="76.6">8</text></svg><div><span class="peel-no" id="peelNo"></span><p class="peel-line" id="peelLine"></p><div class="side-btns" id="peelBtns"><button type="button" data-v="out">外表</button><button type="button" data-v="in">內裡</button></div><p class="game-fb" id="peelFb" aria-live="polite"></p></div></div></div>
+    <h3 class="sub-title">把反問句換成直述句，是哪一個意思？</h3><div class="side-grid"><article class="side-item" data-side="b" data-why="「不寡」是不少，「獨我也乎」用反問說「不是只有我」。"><p class="side-q"><span>01</span>世之為欺者，不寡矣，而獨我也乎？</p><div class="side-btns"><button type="button" data-pick="a">只有我一個人在騙人</button><button type="button" data-pick="b">騙人的人很多，不只有我</button></div><p class="side-fb" aria-live="polite"></p></article><article class="side-item" data-side="a" data-why="「果能」加上「耶」是質疑的口氣，答案就是「不能」。"><p class="side-q"><span>02</span>果能授孫吳之略耶？</p><div class="side-btns"><button type="button" data-pick="a">他們沒有這種謀略</button><button type="button" data-pick="b">他們的謀略勝過孫、吳</button></div><p class="side-fb" aria-live="polite"></p></article><article class="side-item" data-side="b" data-why="「何往而不」是到哪裡不是這樣，意思是處處都是。"><p class="side-q"><span>03</span>又何往而不金玉其外，敗絮其中也哉！</p><div class="side-btns"><button type="button" data-pick="a">很難找到這樣的人</button><button type="button" data-pick="b">到處都是這樣的人</button></div><p class="side-fb" aria-live="polite"></p></article><article class="side-item" data-side="a" data-why="「孰不」是「哪一個不」，等於說每一個看起來都是。諷刺的意思要到下一句「又何往而不金玉其外，敗絮其中也哉」才說出來。"><p class="side-q"><span>04</span>孰不巍巍乎可畏？</p><div class="side-btns"><button type="button" data-pick="a">每一個都看起來令人敬畏</button><button type="button" data-pick="b">只有少數幾個看起來令人敬畏</button></div><p class="side-fb" aria-live="polite"></p></article></div><p class="self-tally" id="sideTally" aria-live="polite"></p><button class="reset" id="resetGan" type="button">重新練習</button>
+  </section>
+  <section class="section" id="quiz">
+    <div class="section-head"><span class="section-label">07 · QUIZ</span><h2>綜合自我測驗</h2></div>
+    <p class="section-intro">共 10 題；點選後立即顯示對錯與詳解。</p>
+  <article class="quiz-card" data-answer="2">
+    <div class="quiz-q"><span>Q1</span>下列「」內的字，何者讀音正確？<em>字音</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 人爭「鬻」之：ㄓㄨˋ</button>
+      <button type="button" data-option="1">B. 坐「皋」比者：ㄍㄠˋ</button>
+      <button type="button" data-option="2">C. 吾賴是以「食」吾軀：ㄙˋ</button>
+      <button type="button" data-option="3">D. 法「斁」而不知理：ㄧˋ</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 C。食在這裡是「養活」，讀ㄙˋ。鬻當買賣解釋時讀ㄩˋ；皋比是虎皮，讀ㄍㄠ ㄆㄧˊ；斁在這裡是「敗壞」，讀ㄉㄨˋ。</div>
+  </article>
+  <article class="quiz-card" data-answer="0">
+    <div class="quiz-q"><span>Q2</span>「若所市於人者」的「若」，和下列哪一個「若」意思相同？<em>一字多義</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 吾翁即「若」翁</button>
+      <button type="button" data-option="1">B. 天涯「若」比鄰</button>
+      <button type="button" data-option="2">C. 「若」非親眼所見</button>
+      <button type="button" data-option="3">D. 旁「若」無人</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 A。本句的若是「你」，吾翁即若翁是「我的父親就是你的父親」。天涯若比鄰、旁若無人的若是「好像」；若非親眼所見的若是「如果」。</div>
+  </article>
+  <article class="quiz-card" data-answer="3">
+    <div class="quiz-q"><span>Q3</span>「吾子未之思也」正常的語序是「未思之」。下列哪一句也有同樣的倒裝？<em>句型</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 溫故知新</button>
+      <button type="button" data-option="1">B. 學而不厭</button>
+      <button type="button" data-option="2">C. 過則勿憚改</button>
+      <button type="button" data-option="3">D. 時不我與</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 D。時不我與就是「時不與我」，代詞「我」移到動詞前面，和「未之思」相同。其他三句都是正常語序。</div>
+  </article>
+  <article class="quiz-card" data-answer="1">
+    <div class="quiz-q"><span>Q4</span>「將衒外以惑愚瞽乎」是作者對賣柑人的質問。這句話在責怪他什麼？<em>文意</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 把好柑子藏起來不肯賣人</button>
+      <button type="button" data-option="1">B. 用外表欺騙不知情的客人</button>
+      <button type="button" data-option="2">C. 賣的價錢高得沒人買得起</button>
+      <button type="button" data-option="3">D. 不肯把柑子拿去祭祀祖先</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 B。衒外是炫耀外表，惑愚瞽是迷惑傻子和瞎子，也就是欺騙不知情的人。文中柑子雖貴十倍，大家仍搶著買；祭祀只是作者問的用途，不是責怪的重點。</div>
+  </article>
+  <article class="quiz-card" data-answer="1">
+    <div class="quiz-q"><span>Q5</span>賣柑人用五個「不知」連續批評官員，效果是什麼？<em>修辭</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 先褒後貶，讓官員聽了比較不生氣</button>
+      <button type="button" data-option="1">B. 句式整齊又重複，讓指責更有力量</button>
+      <button type="button" data-option="2">C. 用誇張的數字，強調盜賊人數眾多</button>
+      <button type="button" data-option="3">D. 前後矛盾，顯示賣柑人說話沒條理</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 B。五句都是「出了問題，卻不知道處理」，結構相同，這是排比，能加強語氣。這五句全是批評，沒有褒獎；也沒有用到數字，內容更沒有互相矛盾。</div>
+  </article>
+  <article class="quiz-card" data-answer="0">
+    <div class="quiz-q"><span>Q6</span>下列哪一個情況，最適合用「金玉其外，敗絮其中」來形容？<em>成語應用</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 新開的旅館大廳氣派，房間卻又髒又漏水</button>
+      <button type="button" data-option="1">B. 巷口小店招牌老舊，湯麵卻讓人回味再三</button>
+      <button type="button" data-option="2">C. 這盒餅乾包裝精緻，吃起來也一樣有水準</button>
+      <button type="button" data-option="3">D. 他的房間又小又亂，平常也很少整理東西</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 A。這句話要「外面好、裡面壞」兩個條件都有。小店是外面舊、裡面好，剛好相反；餅乾是裡外都好；房間是裡外都不好。</div>
+  </article>
+  <article class="quiz-card" data-answer="3">
+    <div class="quiz-q"><span>Q7</span>賣柑人說「今子是之不察，而以察吾柑」，他認為作者的問題是什麼？<em>推論</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 只看柑子的外皮，沒有剖開來檢查</button>
+      <button type="button" data-option="1">B. 只相信將軍大臣，不相信一般商人</button>
+      <button type="button" data-option="2">C. 只會動口罵人，自己卻不敢去做官</button>
+      <button type="button" data-option="3">D. 只追究小小騙局，卻看不見大欺騙</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 D。「是」指前面說的那些有名無實的官員。賣柑人的意思是：比起一顆爛柑子，官員的欺騙嚴重得多，您卻沒有看見。作者已經剖開柑子了；文中也沒有說作者信任官員，或不敢做官。</div>
+  </article>
+  <article class="quiz-card" data-answer="2">
+    <div class="quiz-q"><span>Q8</span>作者不自己批評官員，而是讓賣柑人來說。這樣寫的好處是什麼？<em>寫作手法</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 證明賣柑人比官員更適合治國</button>
+      <button type="button" data-option="1">B. 讓讀者學會挑選好柑子的方法</button>
+      <button type="button" data-option="2">C. 借故事來說話，諷刺比較含蓄</button>
+      <button type="button" data-option="3">D. 表示作者完全贊成賣柑人騙人</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 C。這是寓言的寫法：話說的是柑子，意思卻在官員身上，讀者自己會發現諷刺。文中沒有要賣柑人去治國，也不是教人選柑子；作者一開始就指責他騙人，沒有贊成。</div>
+  </article>
+  <article class="quiz-card" data-answer="0">
+    <div class="quiz-q"><span>Q9</span>結尾「豈其忿世嫉邪者耶？而託於柑以諷耶？」作者為什麼用問句？<em>結構</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 用猜測的口氣，悄悄點出全文的用意</button>
+      <button type="button" data-option="1">B. 他聽不懂賣柑人的話，希望有人解釋</button>
+      <button type="button" data-option="2">C. 他仍然很生氣，要賣柑人再說明清楚</button>
+      <button type="button" data-option="3">D. 他懷疑東方朔就是賣柑人的真實身分</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 A。「託於柑以諷」正是全文的寫法。作者用問句說出來，不直接下結論，讓讀者自己想。他已經「退而思其言」，可見聽得懂；「類東方生」只是說賣柑人像東方朔那一類的人。</div>
+  </article>
+  <article class="quiz-card" data-answer="3">
+    <div class="quiz-q"><span>Q10</span>下列哪一則故事，和本文一樣屬於「借故事說道理」的寓言？<em>國學常識</em></div>
+    <div class="quiz-options">
+      <button type="button" data-option="0">A. 〈兒時記趣〉：沈復回憶小時候觀察蚊子</button>
+      <button type="button" data-option="1">B. 〈五柳先生傳〉：陶淵明寫一位隱士的生活</button>
+      <button type="button" data-option="2">C. 〈湖心亭看雪〉：張岱記下雪夜遊湖的經過</button>
+      <button type="button" data-option="3">D. 〈揠苗助長〉：農夫拔高秧苗，結果全枯死</button></div>
+    <div class="quiz-explain"><b>詳解</b>正解為 D。揠苗助長表面說種田，其實在說急於求成反而壞事，是《孟子》裡的寓言。〈兒時記趣〉是回憶童年，〈五柳先生傳〉是陶淵明借五柳先生寫自己的志趣，〈湖心亭看雪〉是記遊的小品文，都不是用一個故事來比喻道理。</div>
+  </article>
+    <div class="quiz-summary" id="quizSummary" aria-live="polite"></div><button class="reset" id="resetQuiz" type="button">重新作答</button>
+  </section>
+</main>
+<footer>賣柑者言．互動國文講義｜原文與注釋主要參考 香港教育局《文言經典建議篇章》，讀音依教育部辭典</footer>
+<div id="glossTip" role="tooltip"></div>
+<script>
+const tip=document.getElementById('glossTip');let activeAnnot=null;
+function closeTip(){tip.classList.remove('show');if(activeAnnot)activeAnnot.classList.remove('active');activeAnnot=null}
+function openTip(el){if(activeAnnot===el){closeTip();return}closeTip();activeAnnot=el;el.classList.add('active');tip.textContent=el.dataset.note;tip.classList.add('show');const r=el.getBoundingClientRect();const w=tip.offsetWidth,h=tip.offsetHeight;let left=Math.min(Math.max(12,r.left),window.innerWidth-w-12);let top=r.bottom+9;if(top+h>window.innerHeight-12)top=Math.max(12,r.top-h-9);tip.style.left=left+'px';tip.style.top=top+'px'}
+document.querySelectorAll('.annot').forEach((el,i)=>{el.dataset.n=i+1;el.tabIndex=0;el.setAttribute('role','button');el.addEventListener('click',e=>{e.stopPropagation();openTip(el)});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTip(el)}})});
+document.addEventListener('click',closeTip);window.addEventListener('scroll',closeTip,{passive:true});window.addEventListener('resize',closeTip);
+document.getElementById('toggleZhuyin').addEventListener('change',e=>document.body.classList.toggle('hide-zhuyin',!e.target.checked));
+const transBtns=[...document.querySelectorAll('.translation-btn')];
+function setTrans(btn,open){btn.closest('.passage').classList.toggle('open',open);btn.textContent=open?'收合整段語譯':'看整段語譯';btn.setAttribute('aria-expanded',String(open))}
+document.getElementById('toggleTrans').addEventListener('change',e=>transBtns.forEach(b=>setTrans(b,e.target.checked)));
+transBtns.forEach(btn=>btn.addEventListener('click',()=>{setTrans(btn,btn.getAttribute('aria-expanded')!=='true');document.getElementById('toggleTrans').checked=transBtns.every(b=>b.getAttribute('aria-expanded')==='true')}));
+/* 多選辨識 */
+document.querySelectorAll('.pick-round').forEach(round=>{
+  const chips=[...round.querySelectorAll('.chip')],btn=round.querySelector('.check-btn'),res=round.querySelector('.round-result'),fb=round.querySelector('.round-feedback');
+  chips.forEach(c=>c.addEventListener('click',()=>{if(c.disabled)return;c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'))}));
+  btn.addEventListener('click',()=>{
+    if(!chips.some(c=>c.getAttribute('aria-pressed')==='true')){res.textContent='先選出你認為符合的詞句，再對答案。';return}
+    let right=0;fb.innerHTML='';
+    chips.forEach(c=>{const should=c.dataset.ok==='1',picked=c.getAttribute('aria-pressed')==='true';c.disabled=true;let mk,cls;
+      if(should&&picked){c.classList.add('ok');mk='✔ 選對';cls='ok';right++}
+      else if(!should&&!picked){mk='✔ 正確未選';cls='ok';right++}
+      else if(!should&&picked){c.classList.add('bad');mk='✘ 不該選';cls='bad'}
+      else{c.classList.add('miss');mk='△ 漏選';cls='bad'}
+      const li=document.createElement('li');li.innerHTML='<span class="mk '+cls+'">'+mk+'</span><b>'+c.textContent+'</b>：'+c.dataset.why;fb.appendChild(li)});
+    btn.disabled=true;res.textContent='本輪 '+chips.length+' 項判斷對 '+right+' 項'+(right===chips.length?'，全對！':'，看看下面的說明。')});
+});
+document.getElementById('resetPick')?.addEventListener('click',()=>{document.querySelectorAll('.pick-round').forEach(r=>{r.querySelectorAll('.chip').forEach(c=>{c.disabled=false;c.setAttribute('aria-pressed','false');c.classList.remove('ok','bad','miss')});r.querySelector('.check-btn').disabled=false;r.querySelector('.round-result').textContent='';r.querySelector('.round-feedback').innerHTML=''});document.getElementById('practice').scrollIntoView({behavior:'smooth',block:'start'})});
+/* 簡答自評 */
+const selfCards=[...document.querySelectorAll('.self-card')];
+function updateTally(){const rated=selfCards.filter(c=>c.dataset.rate);const got=rated.filter(c=>c.dataset.rate==='1').length;const t=document.getElementById('selfTally');if(!t)return;t.textContent=rated.length?('已自評 '+rated.length+' / '+selfCards.length+' 題，想到 '+got+' 題'+(rated.length===selfCards.length?(got===selfCards.length?'，名句都能對上情境了！':'；沒想到的題目，回課文找出那一句再讀一次。'):'')):''}
+selfCards.forEach(card=>{
+  card.querySelector('.reveal').addEventListener('click',()=>{card.classList.add('shown');card.querySelector('.reveal').disabled=true});
+  card.querySelectorAll('.self-rate button').forEach(b=>b.addEventListener('click',()=>{card.dataset.rate=b.dataset.v;card.querySelectorAll('.self-rate button').forEach(x=>{x.classList.toggle('picked',x===b);x.setAttribute('aria-pressed',String(x===b))});updateTally()}));
+});
+document.getElementById('resetSelf')?.addEventListener('click',()=>{selfCards.forEach(c=>{c.classList.remove('shown');delete c.dataset.rate;c.querySelector('.reveal').disabled=false;c.querySelector('textarea').value='';c.querySelectorAll('.self-rate button').forEach(x=>{x.classList.remove('picked');x.setAttribute('aria-pressed','false')})});updateTally();document.getElementById('practice').scrollIntoView({behavior:'smooth',block:'start'})});
+/* 立場判斷 */
+const sideItems=[...document.querySelectorAll('.side-item')];
+function sideTally(){const done=sideItems.filter(x=>x.dataset.done);const ok=done.filter(x=>x.dataset.done==='1').length;const t=document.getElementById('sideTally');if(!t)return;t.textContent=done.length?('已判斷 '+done.length+' / '+sideItems.length+' 句，判斷正確 '+ok+' 句'+(done.length===sideItems.length?(ok===sideItems.length?'，每一題都對上了！':'；判斷錯的句子，回去對照課文。'):'')):''}
+sideItems.forEach(it=>{const bs=[...it.querySelectorAll('.side-btns button')];bs.forEach(b=>b.addEventListener('click',()=>{if(it.dataset.done)return;const right=b.dataset.pick===it.dataset.side;it.dataset.done=right?'1':'0';bs.forEach(x=>{x.disabled=true;if(x.dataset.pick===it.dataset.side)x.classList.add('correct')});if(!right)b.classList.add('wrong');it.querySelector('.side-fb').innerHTML='<b class="'+(right?'ok':'bad')+'">'+(right?'判斷正確':'再想想')+'</b>'+it.dataset.why;sideTally()}))});
+document.getElementById('resetSide')?.addEventListener('click',()=>{sideItems.forEach(it=>{delete it.dataset.done;it.querySelectorAll('.side-btns button').forEach(x=>{x.disabled=false;x.classList.remove('correct','wrong')});it.querySelector('.side-fb').innerHTML=''});sideTally();document.getElementById('practice').scrollIntoView({behavior:'smooth',block:'start'})});
+/* 綜合測驗 */
+const quizCards=[...document.querySelectorAll('.quiz-card')],total=quizCards.length;let answered=0,score=0;
+document.getElementById('total').textContent=total;
+quizCards.forEach(card=>{const buttons=[...card.querySelectorAll('.quiz-options button')];buttons.forEach(btn=>btn.addEventListener('click',()=>{if(card.dataset.done)return;card.dataset.done='1';const answer=Number(card.dataset.answer),pick=Number(btn.dataset.option);buttons.forEach(b=>b.disabled=true);buttons[answer].classList.add('correct');if(pick!==answer)btn.classList.add('wrong');else score++;answered++;card.querySelector('.quiz-explain').classList.add('show');document.getElementById('answered').textContent=answered;document.getElementById('score').textContent=score;if(answered===total)document.getElementById('quizSummary').textContent=score===total?'全部答對，這篇已經讀熟了！':score>=total*0.7?'答對 '+score+' 題，理解很穩，錯的題目再看一次詳解。':'答對 '+score+' 題，建議回看整段語譯與字詞整理，再重新作答。'}))});
+document.getElementById('resetQuiz').addEventListener('click',()=>{answered=0;score=0;document.getElementById('answered').textContent=0;document.getElementById('score').textContent=0;document.getElementById('quizSummary').textContent='';quizCards.forEach(c=>{delete c.dataset.done;c.querySelectorAll('.quiz-options button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});c.querySelector('.quiz-explain').classList.remove('show')});document.getElementById('quiz').scrollIntoView({behavior:'smooth'})});
+
+
+/* 剝柑：外表或內裡 */
+(function(){const P=[["出之燁然，玉質而金色", "out", "拿出來時光彩鮮明，寫的是柑子的外皮。"], ["乾若敗絮", "in", "切開後才看到的樣子，是柑子的裡面。"], ["盜起而不知御", "in", "盜賊來了卻不會抵禦，露出這些官員沒有真本事。"], ["佩虎符、坐皋比", "out", "虎符和虎皮座席，是武將的排場。"], ["峨大冠、拖長紳", "out", "高帽子和長腰帶，是文臣的穿戴。"], ["坐糜廩粟而不知恥", "in", "白白浪費公家米糧，是官員實際做的事。"], ["巍巍乎可畏，赫赫乎可象", "out", "「可畏」「可象」是旁人看到的氣派，還沒有說到能力。"], ["民困而不知救", "in", "百姓受苦卻不會救助，同樣是沒有真本事。"]];const W=[...document.querySelectorAll('.wedge')],no=document.getElementById('peelNo'),line=document.getElementById('peelLine'),fb=document.getElementById('peelFb'),bs=[...document.querySelectorAll('#peelBtns button')];let cur=0,done=0,first=0,tried=false;
+function show(i){if(W[i].dataset.done)return;cur=i;tried=false;W.forEach((w,k)=>w.classList.toggle('now',k===i));no.textContent='第 '+(i+1)+' 瓣';line.textContent=P[i][0];bs.forEach(b=>b.disabled=false)}
+function label(i,t){document.querySelector('[data-t="'+i+'"]').textContent=t}
+W.forEach((w,i)=>{w.addEventListener('click',()=>{if(!w.dataset.done){show(i);fb.textContent=''}});w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!w.dataset.done){show(i);fb.textContent=''}}})});
+bs.forEach(b=>b.addEventListener('click',()=>{const p=P[cur],w=W[cur];if(w.dataset.done)return;if(b.dataset.v!==p[1]){tried=true;fb.innerHTML='<b class="bad">✘ 再想想。</b>這句寫的是別人一眼看到的樣子，還是真正的內容？';return}
+ w.dataset.done='1';w.classList.remove('now');w.classList.add(p[1]);label(cur,p[1]==='out'?'外':'內');done++;if(!tried)first++;
+ const msg='<b class="ok">✔ '+(p[1]==='out'?'外表':'內裡')+'。</b>'+p[2];const n=W.findIndex(x=>!x.dataset.done);
+ if(n<0){fb.innerHTML=msg;no.textContent='八瓣都剝完了';line.textContent='一次答對 '+first+' 瓣。外表都很好看，內裡都不行，這就是「金玉其外，敗絮其中」。';bs.forEach(x=>x.disabled=true)}else{show(n);fb.innerHTML=msg}}));
+function reset(){done=0;first=0;W.forEach((w,i)=>{delete w.dataset.done;w.classList.remove('out','in','now');label(i,i+1)});fb.textContent='';show(0)}
+document.getElementById('resetGan').addEventListener('click',()=>{reset();sideItems.forEach(it=>{delete it.dataset.done;it.querySelectorAll('.side-btns button').forEach(x=>{x.disabled=false;x.classList.remove('correct','wrong')});it.querySelector('.side-fb').innerHTML=''});sideTally();document.getElementById('practice').scrollIntoView({behavior:'smooth',block:'start'})});reset()})();
+</script>
+</body></html>
